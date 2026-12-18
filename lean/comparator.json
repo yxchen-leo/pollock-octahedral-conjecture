@@ -1,0 +1,20 @@
+{
+ "challenge_module": "Challenge",
+ "solution_module": "Solution",
+ "theorem_names": [
+  "Octahedral.pollock_positive",
+  "Octahedral.pollock",
+  "Octahedral.a131280",
+  "Octahedral.positive_exceptions",
+  "Octahedral.finite_checked",
+  "Octahedral.obstructions",
+  "Octahedral.exact_small_exceptions"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "comparison": "Value of a proposition definition vs. a theorem type in separate environments"
+}

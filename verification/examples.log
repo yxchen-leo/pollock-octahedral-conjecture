@@ -1,0 +1,21 @@
+PASS 2053 cases including all 14 exponents, 329 scaled cases, 69 different regular forms.
+PASS 10 changed certificates rejected.
+PASS 50 modular witnesses and the two corners
+{
+  "u": 67108864,
+  "t": 16777216,
+  "M": 3940649673949182,
+  "centres": [
+    50331648,
+    50331648,
+    67108864
+  ],
+  "regular_coefficients": [
+    3,
+    3,
+    4
+  ],
+  "regular_target": 3940649673949182
+}
+PASS 102 classical entries, 95 selected, three matching Lean lists
+PASS 85 positive exceptions, small sums, overlap and the example at 2^80

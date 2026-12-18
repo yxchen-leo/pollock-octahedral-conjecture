@@ -1,0 +1,155 @@
+{
+  "intervals": {
+    "large_range_from": 1208925819614629174706176,
+    "positive_exceptions_through_250": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      18,
+      19,
+      20,
+      21,
+      23,
+      24,
+      26,
+      28,
+      29,
+      31,
+      33,
+      34,
+      36,
+      38,
+      39,
+      41,
+      44,
+      46,
+      47,
+      49,
+      51,
+      52,
+      54,
+      56,
+      57,
+      59,
+      62,
+      64,
+      67,
+      69,
+      72,
+      74,
+      77,
+      82,
+      85,
+      87,
+      90,
+      92,
+      95,
+      99,
+      100,
+      105,
+      110,
+      112,
+      117,
+      123,
+      125,
+      128,
+      130,
+      135,
+      138,
+      143,
+      148,
+      153,
+      161,
+      166,
+      171,
+      174,
+      176,
+      178,
+      191,
+      196,
+      201,
+      204,
+      209,
+      212,
+      214,
+      217,
+      219,
+      244,
+      250
+    ],
+    "seven_positive_through": 1475643280855662681412611,
+    "shifted_interval_extensions": [
+      [
+        14169,
+        370727,
+        33968660390076086
+      ],
+      [
+        1503,
+        130323942,
+        1475643280855662681412604
+      ]
+    ],
+    "small_nonnegative": {
+      "5": [
+        180,
+        11579
+      ],
+      "6": [
+        12,
+        309
+      ],
+      "7": [
+        0,
+        -1
+      ]
+    },
+    "small_shifted": {
+      "5": [
+        519,
+        14168
+      ],
+      "6": [
+        147,
+        1502
+      ],
+      "7": [
+        79,
+        243
+      ]
+    }
+  },
+  "pollock_five": [
+    "small k=5 missing=180 last=11579",
+    "small k=6 missing=12 last=309",
+    "small k=7 missing=0 last=-1",
+    "triples=96068621 samples=4427896132 backups=0",
+    "verified 5 terms from 11580 through 274877906943, 6 and 7 small checks passed"
+  ],
+  "pollock_residuals": [
+    "tuples=5189596077 width=110781613 holes=46431 visits=324037898 tries=324600950 extra=0",
+    "through 274877906943: 5 terms missing=180 last=11579; 6 small missing=12 last=309; 7 small complete"
+  ],
+  "positive_five": [
+    "small k=5 missing=519 last=14168",
+    "small k=6 missing=147 last=1502",
+    "small k=7 missing=79 last=243",
+    "triples=47857329 samples=4439166335 backups=0",
+    "verified 5 shifted terms from 14169 through 274877906943, 6 and 7 shifted small checks passed"
+  ],
+  "positive_residuals": [
+    "tuples=5149879241 width=110781613 holes=53805 visits=375715405 tries=376492555 extra=0",
+    "through 274877906943: 5 shifted terms missing=519 last=14168; 6 small missing=147 last=1502; 7 small missing=79 last=243"
+  ]
+}

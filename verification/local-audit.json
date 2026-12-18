@@ -1,0 +1,12 @@
+[
+  {
+    "header_sha256": "d93d892923e1b40531a425faf43b76f4fb77fc15cc78f79ed91dd5f4b06c139a",
+    "log": "stage J=6 K=4 forms=585 compressed_rows=74 checks=8989695",
+    "options": 660
+  },
+  {
+    "header_sha256": "27319ea9838489aa70c5ebe41dcd2b3088c5d7e589f2467c75943ad5c425c0d1",
+    "log": "stage J=8 K=5 forms=947 compressed_rows=77 checks=176145788",
+    "options": 1064
+  }
+]

@@ -1,0 +1,28 @@
+name: Check the release, finite sums and local tables
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  short-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check hashes and the list of Lean sources
+        run: python3 -B scripts/verify_release.py
+      - name: Match the form lists and verify the small examples
+        run: python3 -B scripts/check_interfaces.py
+      - name: Test individual witnesses and reject corrupted examples
+        run: python3 -B scripts/test_witness.py
+      - name: Audit row counts and the residual lists from both traversals
+        run: python3 -B scripts/check_records.py
+      - name: Recompute the finite sums and independently audit both local tables
+        run: python3 -B scripts/verify_all.py --part short
+      - name: Validate the TeX source archive
+        run: python3 -B scripts/package_arxiv.py

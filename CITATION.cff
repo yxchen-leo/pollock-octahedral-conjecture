@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://citation-file-format.github.io/1.2.0/schema.json
+cff-version: 1.2.0
+message: Cite the manuscript for the mathematics. Cite this software version for the formal proofs and
+  computations. See NOTICE for license scope and attribution.
+title: A finite covering proof of Pollock's octahedral number conjecture (Lean proofs and replication
+  materials)
+type: software
+authors:
+  - family-names: Chen
+    given-names: Yanxi
+version: 1.0.0
+date-released: '2026-12-18'
+abstract: The manuscript gives a computer-assisted argument for sums of seven octahedral numbers and the sharp
+  positive cutoff 251. The software recomputes both finite proofs, checks a partial Lean formalization and
+  records its three explicit inputs.
+keywords:
+  - octahedral numbers
+  - Pollock conjecture
+  - additive bases
+  - regular ternary forms
+  - Lean 4
+license: Apache-2.0
+repository-code: https://github.com/yxchen-leo/pollock-octahedral-conjecture
+preferred-citation:
+  type: unpublished
+  title: A finite covering proof of Pollock's octahedral number conjecture
+  authors:
+    - family-names: Chen
+      given-names: Yanxi
+  year: 2026
+  notes: Manuscript, 18 December 2026, version 1.0.0. All rights reserved.
+  url:
+    https://github.com/yxchen-leo/pollock-octahedral-conjecture/blob/v1.0.0/output/pdf/PollockOctahedral.pdf

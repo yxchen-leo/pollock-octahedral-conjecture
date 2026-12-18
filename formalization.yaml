@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A finite covering proof of Pollock's octahedral number conjecture
+  description: The manuscript gives a computer-assisted argument for sums of seven octahedral numbers and the
+    sharp positive cutoff 251. The software recomputes both finite proofs, checks a partial Lean formalization
+    and records its three explicit inputs.
+  authors:
+    - Chen Yanxi
+  license: Apache-2.0
+  responsible_maintainers:
+    - Chen Yanxi
+sources:
+  - title: A finite covering proof of Pollock's octahedral number conjecture
+    authors:
+      - Chen Yanxi
+    id: output/pdf/PollockOctahedral.pdf
+    type: paper
+    relationship: formalizes
+    location: Sections 1 through 5 and 8. See docs/lean-bridge.md for premises and exact scope.
+    note: The manuscript is excluded from the software license.
+classification:
+  arxiv:
+    - math.NT
+  msc2020:
+    - 11P05
+    - 11D85
+    - '11E25'
+    - 11Y50
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models:
+        - gpt-6.3-astra
+      tool_setup: Lean 4.33.1, Mathlib, leanchecker, Python, C11, Clang and Tectonic.
+  notes: AI assistance in mathematical development, implementation, formalization, checks and preparation of
+    the manuscript. See docs/contributions.md.
+status:
+  scope: Seven exported statements and 62 supporting theorems. Four all-range implications have explicit
+    premises. The small results and the finite interval up to 101926714406744 are unconditional. Challenge
+    defines propositions only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  main_results:
+    - declaration: Octahedral.pollock_positive
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - Classical.choice
+        - Quot.sound
+        - propext
+    - declaration: Octahedral.pollock
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - Classical.choice
+        - Quot.sound
+        - propext
+    - declaration: Octahedral.a131280
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - Classical.choice
+        - Quot.sound
+        - propext
+    - declaration: Octahedral.positive_exceptions
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - Classical.choice
+        - Quot.sound
+        - propext
+    - declaration: Octahedral.finite_checked
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - Classical.choice
+        - Quot.sound
+        - propext
+    - declaration: Octahedral.obstructions
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - Classical.choice
+        - Quot.sound
+        - propext
+    - declaration: Octahedral.exact_small_exceptions
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - Classical.choice
+        - Quot.sound
+        - propext
+fidelity:
+  divergences: Partial formalization. ShiftedFive and H3 use external calculations and JonesPall is a
+    classical input. Lean verifies the implications with those three premises. See docs/lean-bridge.md.
+review:
+  status: agent-reviewed
+  notes: The checks include two finite algorithms, two cover traversals, type comparisons, axiom checks and a
+    fresh kernel replay. Independent refereeing and priority are not asserted.
+alignment:
+  challenge: lean/Challenge.lean
+  solution: lean/Solution.lean
+  comparator: lean/comparator.json
+  statements:
+    - source: Theorem 1.1, positive indices given ShiftedFive, JonesPall and H3
+      lean: Octahedral.pollock_positive
+      module: lean/Solution.lean
+      status: proved
+    - source: Theorem 1.1, nonnegative indices given ShiftedFive, JonesPall and H3
+      lean: Octahedral.pollock
+      module: lean/Solution.lean
+      status: proved
+    - source: Theorem 1.1, reversed equality with expanded polynomial given the same three inputs
+      lean: Octahedral.a131280
+      module: lean/Solution.lean
+      status: proved
+    - source: Proposition 2.3 and Theorem 1.1, exact exception set given the same three inputs
+      lean: Octahedral.positive_exceptions
+      module: lean/Solution.lean
+      status: proved
+    - source: Section 8, unconditional finite theorem through 101926714406744
+      lean: Octahedral.finite_checked
+      module: lean/Solution.lean
+      status: proved
+    - source: Theorem 1.1, sharpness at 17 and 250
+      lean: Octahedral.obstructions
+      module: lean/Solution.lean
+      status: proved
+    - source: Proposition 2.3, 85 exceptions up to 250
+      lean: Octahedral.exact_small_exceptions
+      module: lean/Solution.lean
+      status: proved
+acknowledgements: Frederick Pollock posed the original question. The proof uses results of Jones and Pall, the
+  method of Brady and an interval strategy previously discussed on Left to Solve. See docs/contributions.md.
+repository:
+  role: substantive-development

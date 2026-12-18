@@ -1,0 +1,91 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+PINNED 9 Git revisions including Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+COMPILE OctahedralBase
+COMPILE OctahedralFinite
+COMPILE OctahedralLarge
+COMPILE Pollock
+COMPILE PrecisionLift
+COMPILE RegularTransfer
+COMPILE OctahedralSharp
+COMPILE FiveTransfer
+COMPILE Solution
+COMPILE Audit
+AXIOMS Octahedral.oct_step propext
+AXIOMS Octahedral.oct_scale propext
+AXIOMS Octahedral.oct_pair propext
+AXIOMS Octahedral.pos_cons Classical.choice Quot.sound propext
+AXIOMS Octahedral.pos_pairs Classical.choice Quot.sound propext
+AXIOMS Octahedral.force_coord propext
+AXIOMS Octahedral.from_form Classical.choice Quot.sound propext
+AXIOMS Octahedral.pos_gap250_check propext
+AXIOMS Octahedral.pos_early_check propext
+AXIOMS Octahedral.zeros_check propext
+AXIOMS Octahedral.advance_spec Quot.sound propext
+AXIOMS Octahedral.mask_spec Classical.choice Quot.sound propext
+AXIOMS Octahedral.run_bits Classical.choice Quot.sound propext
+AXIOMS Octahedral.small_pos Classical.choice Quot.sound propext
+AXIOMS Octahedral.small_zero Classical.choice Quot.sound propext
+AXIOMS Octahedral.mono_oct Quot.sound propext
+AXIOMS Octahedral.sharp Classical.choice Quot.sound propext
+AXIOMS Octahedral.extend_positive Classical.choice Quot.sound propext
+AXIOMS Octahedral.finite_positive Classical.choice Quot.sound propext
+AXIOMS Octahedral.positive_bits propext
+AXIOMS Octahedral.checked_five Classical.choice Quot.sound propext
+AXIOMS Octahedral.checked_positive Classical.choice Quot.sound propext
+AXIOMS Octahedral.checked_pollock Classical.choice Quot.sound propext
+AXIOMS Octahedral.shift_lift Classical.choice Quot.sound propext
+AXIOMS Octahedral.choose_scale Classical.choice Quot.sound propext
+AXIOMS Octahedral.choose_cut Classical.choice Quot.sound propext
+AXIOMS Octahedral.normalized Classical.choice Quot.sound propext
+AXIOMS Octahedral.cube_dif propext
+AXIOMS Octahedral.cube_box Classical.choice Quot.sound propext
+AXIOMS Octahedral.scaled_centres propext
+AXIOMS Octahedral.size_box Classical.choice Quot.sound propext
+AXIOMS Octahedral.lift_chart propext
+AXIOMS Octahedral.quotient_from_residue propext
+AXIOMS Octahedral.transfer Classical.choice Quot.sound propext
+AXIOMS Octahedral.pow_unit Classical.choice Quot.sound propext
+AXIOMS Octahedral.large_pos Classical.choice Quot.sound propext
+AXIOMS Octahedral.all_positive Classical.choice Quot.sound propext
+AXIOMS Octahedral.all_nonnegative Classical.choice Quot.sound propext
+AXIOMS Octahedral.adjust Classical.choice Quot.sound propext
+AXIOMS Octahedral.step_square Classical.choice Quot.sound propext
+AXIOMS Octahedral.square_lift Classical.choice Quot.sound propext
+AXIOMS Octahedral.scale_mod propext
+AXIOMS Octahedral.unit_lift Classical.choice Quot.sound propext
+AXIOMS Octahedral.all_precision Classical.choice Quot.sound propext
+AXIOMS Octahedral.good_prime Classical.choice Quot.sound propext
+AXIOMS Octahedral.crt_form Classical.choice Quot.sound propext
+AXIOMS Octahedral.all_moduli Classical.choice Quot.sound propext
+AXIOMS Octahedral.scale_regular propext
+AXIOMS Octahedral.listed_factors Quot.sound propext
+AXIOMS Octahedral.finite_lifts Classical.choice Quot.sound propext
+AXIOMS Octahedral.away_from_thirty Classical.choice Quot.sound propext
+AXIOMS Octahedral.regular_input Classical.choice Quot.sound propext
+AXIOMS Octahedral.at_threshold propext
+AXIOMS Octahedral.six_fail Classical.choice Quot.sound propext
+AXIOMS Octahedral.small_positive_iff Classical.choice Quot.sound propext
+AXIOMS Octahedral.exception_count Classical.choice Quot.sound propext
+AXIOMS Octahedral.exception_iff Classical.choice Quot.sound propext
+AXIOMS Octahedral.shifted_sum Classical.choice Quot.sound propext
+AXIOMS Octahedral.shift_iff Classical.choice Quot.sound propext
+AXIOMS Octahedral.shifted_cutoff Quot.sound propext
+AXIOMS Octahedral.shifted_bit_iff Classical.choice Quot.sound propext
+AXIOMS Octahedral.shift_five_iff Classical.choice Quot.sound propext
+AXIOMS Octahedral.pollock_positive Classical.choice Quot.sound propext
+AXIOMS Octahedral.pollock Classical.choice Quot.sound propext
+AXIOMS Octahedral.a131280 Classical.choice Quot.sound propext
+AXIOMS Octahedral.positive_exceptions Classical.choice Quot.sound propext
+AXIOMS Octahedral.finite_checked Classical.choice Quot.sound propext
+AXIOMS Octahedral.obstructions Classical.choice Quot.sound propext
+AXIOMS Octahedral.exact_small_exceptions Classical.choice Quot.sound propext
+COMPILE Challenge
+MATCH Octahedral.pollock_positive
+MATCH Octahedral.pollock
+MATCH Octahedral.a131280
+MATCH Octahedral.positive_exceptions
+MATCH Octahedral.finite_checked
+MATCH Octahedral.obstructions
+MATCH Octahedral.exact_small_exceptions
+REPLAY leanchecker -v --fresh Audit
+PASS fresh replay including all listed lemmas and their dependency closure
