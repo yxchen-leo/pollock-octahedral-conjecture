@@ -6,6 +6,8 @@
   "Octahedral.pollock",
   "Octahedral.a131280",
   "Octahedral.positive_exceptions",
+  "Octahedral.shifted_five",
+  "Octahedral.nonnegative_five",
   "Octahedral.finite_checked",
   "Octahedral.obstructions",
   "Octahedral.exact_small_exceptions"

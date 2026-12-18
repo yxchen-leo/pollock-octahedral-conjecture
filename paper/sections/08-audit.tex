@@ -1,7 +1,7 @@
 \section{Replication and proof status}\label{sec:audit}
 
 \subsection{Inputs and programs}
-The \href{https://github.com/yxchen-leo/pollock-octahedral-conjecture/tree/v1.0.0}{versioned repository}
+The \href{https://github.com/yxchen-leo/pollock-octahedral-conjecture/tree/v1.1.0}{versioned repository}
 provides a directory \file{computations/} with the Python and C
 sources and the two lists \file{forms1.json} and \file{forms2.json}.
 Each record consists of $f$ and pairs $(h,g)$. For each regular
@@ -13,11 +13,11 @@ and entries at most $240$. The lists contain selected candidates.
 Any omissions can only make it harder to establish coverage.
 
 With Python 3.10 or newer and a C11 compiler supporting signed
-128-bit integers, the first command below runs both checks of the
+128-bit integers, the first command below runs the checks of the
 finite range, both traversals, and a separate audit of the local
 tables. Start in the repository root with a new directory name
 \file{results}. For the second command, download \file{row-logs.zip}
-from the \href{https://github.com/yxchen-leo/pollock-octahedral-conjecture/releases/tag/v1.0.0}{release}.
+from the \href{https://github.com/yxchen-leo/pollock-octahedral-conjecture/releases/tag/v1.1.0}{release}.
 \begin{quote}\small
 \verb|python -B scripts/verify_all.py --out results --jobs 4|\\
 \verb|python -B scripts/check_records.py --archive row-logs.zip|
@@ -78,21 +78,71 @@ temporaries for these products and unsigned words for sets.
 The option \file{--trap} also enables compiler overflow traps for
 signed arithmetic.
 
-\subsection{Formal verification}
-In Lean~4 the file \file{OctahedralFinite.lean} proves the
-nonnegative assertion for all $n\le101926714406744$ and the
-positive assertion for $251\le n\le101926714406744$, with no
-additional mathematical assumptions. The kernel evaluates the small
-bit-vector statements. It also checks the obstructions at $17$ and
-$250$, the count of $85$ exceptions up to $250$ and
-Example~\ref{ex:cutoff}. The large-range argument uses integer
-inequalities as in \eqref{eq:round}. The full-range theorems in
-\file{Solution.lean} have three explicit inputs.
+\subsection{Five intervals of four-sums in Lean}
+A separate computation in \file{FourBands.lean} proves the finite
+inclusion of Lemma~\ref{lem:small} for five summands. Here we give
+the details with \emph{positive} indices and no shift. Denote by
+$S_k$ the sums of $k$ positive octahedral numbers. Starting with
+$E_0=\{0\}$, compute
+\[
+ E_i=\bigl(E_{i-1}+\{P(1),\ldots,P(d_i)\}\bigr)
+                    \cap[0,T_i-1]\qquad (1\le i\le4)
+\]
+for
+\[
+ \begin{aligned}
+ (d_1,d_2,d_3,d_4)&=(300,384,490,641),\\
+ (T_1,T_2,T_3,T_4)&=(18000001,48000000,115000000,176067297).
+ \end{aligned}
+\]
+The only invariant needed is $E_i\subset S_i$. Truncation can lose
+representations, so we use only the presence of bits. Each stage
+takes unions of shifts of the same incoming mask. After each batch
+we save the resulting natural number together with a proof of the
+invariant. The kernel checks the numeral by conversion. For example,
+$P(300)=18000100$ is too large for the first mask, which therefore
+contains $299$ bits set to one. The next three masks have
+$69521$, $15142199$ and $176013488$ such bits, respectively.
+
+The following five intervals $[L,V]$ are contained in $E_4$.
+In each row $2a(a+1)\le V-L$, so the gap argument in
+Lemma~\ref{lem:extend} gives $[L+1,V+P(a+1)]\subset S_5$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$L$ & $V$ & $a$ & $V+P(a+1)$\\
+\midrule
+8111856 & 8164995 & 162 & 11052214\\
+8637417 & 8712978 & 193 & 13580632\\
+12712735 & 12855376 & 266 & 25544907\\
+21193243 & 21975905 & 625 & 185519031\\
+65285684 & 176067296 & 7442 & 275062181315\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last row $V-L=110781612=2\cdot7442\cdot7443$.
+Thus the last two translates just meet at consecutive integers.
+The five intervals in $S_5$ overlap. The kernel also checks
+$[14174,8388607]\subset S_5$ by direct iteration with indices at
+most $233$. Thus $[14174,274877906948]\subset S_5$. Subtracting
+five gives \file{ShiftedFive}. Two further extensions as in
+Proposition~\ref{prop:small} and the small checks prove both
+versions of the theorem unconditionally in Lean through
+$1475643280855662681412611$. The positive version starts at $251$.
+For a shorter numerical check, \file{scripts/check_bands.py}
+recomputes the five intervals using Python integers. It also verifies
+that $[14174,8111856]$ is covered by $E_4+P(i)$ for $1\le i\le11$.
+This interval ends just before the lower endpoint in $S_5$ obtained
+from the first row. The masks and their sizes computed by the script
+are never read by Lean.
+
+\subsection{Remaining inputs in Lean}
+The kernel also checks the obstructions at $17$ and $250$, the
+count of $85$ exceptions up to $250$ and Example~\ref{ex:cutoff}.
+The large-range proof uses the integer formulation of
+\eqref{eq:round}. The full-range implications in \file{Solution.lean}
+have two explicit premises.
 \begin{itemize}
-\item \file{ShiftedFive} says that the bits for $14169\le n<2^{38}$
-are set in the five-fold sumset of $Q(0),\ldots,Q(7441)$.
-The module \file{FiveTransfer} proves its equivalence to
-\file{PositiveFive} for $14174\le n\le274877906948$.
 \item \file{JonesPall} asserts regularity of the $95$ triples, with
 local representability expressed by congruences for every positive
 modulus. This is equivalent to solubility in all $\Z_p$ by the
@@ -105,8 +155,8 @@ their minimum and drops the bound $240$. One can reorder $f$ to
 match $g$ in \eqref{eq:compatible}.
 \end{itemize}
 These premises are discharged in the mathematical argument outside
-Lean. The kernel replay covers the implications. Its scope excludes
-the C and Python runs and the classical regularity theorem.
+Lean. The kernel replays the finite proof and the implications. The
+covering computation and the regularity theorem remain external.
 
 \subsection*{Acknowledgments and disclosure}
 The Left to Solve discussions helped identify the target and the

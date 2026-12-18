@@ -2,9 +2,9 @@
 version: v0.4
 project:
   name: A finite covering proof of Pollock's octahedral number conjecture
-  description: The manuscript gives a computer-assisted argument for sums of seven octahedral numbers and the
-    sharp positive cutoff 251. The software recomputes both finite proofs, checks a partial Lean formalization
-    and records its three explicit inputs.
+  description: A computer-assisted proof of the seven-octahedral-number conjecture and the sharp positive
+    cutoff 251. Lean verifies the finite range through 1475643280855662681412611. The all-integer Lean
+    statements assume regularity of 95 forms and the finite cover.
   authors:
     - Chen Yanxi
   license: Apache-2.0
@@ -37,9 +37,9 @@ automation:
   notes: AI assistance in mathematical development, implementation, formalization, checks and preparation of
     the manuscript. See docs/contributions.md.
 status:
-  scope: Seven exported statements and 62 supporting theorems. Four all-range implications have explicit
-    premises. The small results and the finite interval up to 101926714406744 are unconditional. Challenge
-    defines propositions only.
+  scope: Nine exported statements and 82 supporting theorems. Four all-integer implications have two explicit
+    premises. Lean verifies both five-sum statements and the finite range through 1475643280855662681412611
+    unconditionally. Challenge defines propositions only.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -75,6 +75,20 @@ status:
         - Classical.choice
         - Quot.sound
         - propext
+    - declaration: Octahedral.shifted_five
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - Classical.choice
+        - Quot.sound
+        - propext
+    - declaration: Octahedral.nonnegative_five
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - Classical.choice
+        - Quot.sound
+        - propext
     - declaration: Octahedral.finite_checked
       file: lean/Solution.lean
       sorry_count: 0
@@ -97,34 +111,43 @@ status:
         - Quot.sound
         - propext
 fidelity:
-  divergences: Partial formalization. ShiftedFive and H3 use external calculations and JonesPall is a
-    classical input. Lean verifies the implications with those three premises. See docs/lean-bridge.md.
+  divergences: Partial formalization. H3 uses an external computation and JonesPall is a classical input. The
+    all-integer results in Lean have these two premises. See docs/lean-bridge.md.
 review:
   status: agent-reviewed
-  notes: The checks include two finite algorithms, two cover traversals, type comparisons, axiom checks and a
-    fresh kernel replay. Independent refereeing and priority are not asserted.
+  notes: The checks include the four-sum bands, two other finite algorithms, two cover traversals, type
+    comparisons, axiom checks and fresh replay. This is a preprint for independent review. No priority claim
+    is made.
 alignment:
   challenge: lean/Challenge.lean
   solution: lean/Solution.lean
   comparator: lean/comparator.json
   statements:
-    - source: Theorem 1.1, positive indices given ShiftedFive, JonesPall and H3
+    - source: Theorem 1.1, positive indices given JonesPall and H3
       lean: Octahedral.pollock_positive
       module: lean/Solution.lean
       status: proved
-    - source: Theorem 1.1, nonnegative indices given ShiftedFive, JonesPall and H3
+    - source: Theorem 1.1, nonnegative indices given JonesPall and H3
       lean: Octahedral.pollock
       module: lean/Solution.lean
       status: proved
-    - source: Theorem 1.1, reversed equality with expanded polynomial given the same three inputs
+    - source: Theorem 1.1, reversed equality with expanded polynomial given the same two inputs
       lean: Octahedral.a131280
       module: lean/Solution.lean
       status: proved
-    - source: Proposition 2.3 and Theorem 1.1, exact exception set given the same three inputs
+    - source: Proposition 2.3 and Theorem 1.1, full exception set given the same two inputs
       lean: Octahedral.positive_exceptions
       module: lean/Solution.lean
       status: proved
-    - source: Section 8, unconditional finite theorem through 101926714406744
+    - source: Lemma 2.2 and Section 8.3, shifted five-sum interval without assumptions
+      lean: Octahedral.shifted_five
+      module: lean/Solution.lean
+      status: proved
+    - source: Section 8.1, auxiliary five-sum interval with zero allowed
+      lean: Octahedral.nonnegative_five
+      module: lean/Solution.lean
+      status: proved
+    - source: Section 8.3, unconditional finite theorem through 1475643280855662681412611
       lean: Octahedral.finite_checked
       module: lean/Solution.lean
       status: proved

@@ -50,6 +50,7 @@ def main():
             '--out', folder, *cc)
         if mode in ('finite', 'all'):
             compare(folder, 'finite.json')
+            run(SCRIPTS/'check_bands.py')
         if mode in ('tables', 'all', 'cover'):
             compare(folder, 'tables.json')
         if args.part != 'finite':

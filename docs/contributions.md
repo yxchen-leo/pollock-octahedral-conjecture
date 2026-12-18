@@ -14,9 +14,9 @@ The mathematical proposal here is a covering construction small enough to join t
 
 The single file in [PR 314558](https://github.com/lefttosolve2/open-math-agents/pull/314558) concerns the target for $n>2000$. The reviewed revision is [f3e005f](https://github.com/lefttosolve2/open-math-agents/blob/f3e005f562150287fcd6ffae7820922c26f6e50a/reductions/oeis-a282349.R1.H2.R1.H2.R2.lean). The SHA-256 of the file is `4b94d15cc60177566dc8d3999761bfbf49d479e8cae4f51b4e2615ce4ebc5fc2`.
 
-- Its premise `H1` is the five-term interval $[11580,274877906943]$ with index zero allowed. The two `pollock_*.c` programs verify that auxiliary calculation.
+- Its premise `H1` is the five-term interval $[11580,274877906943]$ with index zero allowed. The two `pollock_*.c` programs verify that auxiliary calculation. The theorem `Octahedral.nonnegative_five` in [Solution.lean](../lean/Solution.lean) now proves this mathematical statement directly in Lean.
 - Its `H2` and `H3` are the regularity implication and the finite covering statement. The standalone project includes the derivation of `H2` from the classical regularity input.
-- The paper strengthens the conclusion to exactly seven positive terms from 251 onwards. Its five-term input uses a shift and different endpoints. The two `positive_*.c` programs implement this part.
+- The paper strengthens the conclusion to exactly seven positive terms from 251 onwards. Its five-term input uses a shift and different endpoints. The two `positive_*.c` programs implement this part. Version 1.1.0 adds a proof using [five intervals of four-sums](four-sum-bands.md). Lean derives the shifted statement without reading either program or any external output.
 
 The standalone Lean project uses its own namespace and builds against pinned Mathlib. It does not import the platform's problem repository. A successful check of a reduction leaves the reduction's premises to be proved. The independent repository is offered for mathematical review, without any assertion of platform acceptance or points.
 

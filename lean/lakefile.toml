@@ -1,5 +1,5 @@
 name = "PollockOctahedral"
-version = "1.0.0"
+version = "1.1.0"
 defaultTargets = ["Audit"]
 
 [[require]]
@@ -9,7 +9,7 @@ rev = "0df444a360eaa60ab8c11dca51a86af692955474"
 
 [[lean_lib]]
 name = "Audit"
-roots = ["OctahedralBase", "OctahedralFinite", "OctahedralLarge", "Pollock", "PrecisionLift", "RegularTransfer", "OctahedralSharp", "FiveTransfer", "Solution", "Audit"]
+roots = ["OctahedralBase", "OctahedralFinite", "OctahedralLarge", "Pollock", "PrecisionLift", "RegularTransfer", "OctahedralSharp", "FiveTransfer", "FourBands", "Solution", "Audit"]
 
 [[lean_lib]]
 name = "Challenge"

@@ -9,22 +9,28 @@ set_option autoImplicit false
 namespace Octahedral
 
 def pollock_positive : Prop :=
-  ShiftedFive → JonesPall → H3 → ∀ n : ℕ, 251 ≤ n → Positive 7 n
+  JonesPall → H3 → ∀ n : ℕ, 251 ≤ n → Positive 7 n
 
 def pollock : Prop :=
-  ShiftedFive → JonesPall → H3 →
+  JonesPall → H3 →
     ∀ n : ℕ, ∃ k : Fin 7 → ℕ, n = ∑ i, octahedral (k i)
 
 def a131280 : Prop :=
-  ShiftedFive → JonesPall → H3 →
+  JonesPall → H3 →
     ∀ n : ℕ, ∃ x : Fin 7 → ℕ, ∑ i, x i * (2 * x i ^ 2 + 1) / 3 = n
 
 def positive_exceptions : Prop :=
-  ShiftedFive → JonesPall → H3 →
+  JonesPall → H3 →
     exceptions.card = 85 ∧ ∀ n : ℕ, 0 < n → (n ∈ exceptions ↔ ¬Positive 7 n)
 
+def shifted_five : Prop := ShiftedFive
+
+def nonnegative_five : Prop :=
+  ∀ n : ℕ, 11580 ≤ n → n ≤ 274877906943 →
+    ∃ k : Fin 5 → ℕ, n = ∑ i, octahedral (k i)
+
 def finite_checked : Prop :=
-  ∀ n : ℕ, n ≤ 101926714406744 →
+  ∀ n : ℕ, n ≤ 1475643280855662681412611 →
     (∃ k : Fin 7 → ℕ, n = ∑ i, octahedral (k i)) ∧ (251 ≤ n → Positive 7 n)
 
 def obstructions : Prop :=

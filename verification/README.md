@@ -5,7 +5,8 @@
 | [manifest.json](manifest.json) | Version, computational totals, tool versions, scope, dates and theorem names. |
 | [SHA256SUMS](SHA256SUMS) | SHA-256 of every tracked file except this checksum list. Paths are relative to the repository root. |
 | [paper.log](paper.log) | PDF and source archive checks. |
-| [lean.log](lean.log) | Clean compilation, 69 axiom lists, seven type comparisons and fresh replay. |
+| [bands.json](bands.json) | Layer sizes and digests, the five intervals, and all endpoints. Recompute with [check_bands.py](../scripts/check_bands.py). |
+| [lean.log](lean.log) | Clean compilation, 91 axiom lists, nine type comparisons and fresh replay. |
 | [finite.json](finite.json), [exceptions.json](exceptions.json) | Finite inclusions, endpoints, two checks per inclusion and the positive exceptions up to 250. |
 | [tables.json](tables.json), [local-audit.json](local-audit.json) | The 95 triples, generated header digests and independent checks of 185,135,483 table entries. |
 | [direct.json](direct.json), [grouped.json](grouped.json) | Per-row digests and summaries with work counts and all subdivision counts. |
@@ -13,7 +14,7 @@
 | [direct-last.txt](direct-last.txt), [grouped-last.txt](grouped-last.txt) | Final raw outputs after expanding every derivative class. There are no unresolved cases. |
 | [threshold.json](threshold.json), [examples.log](examples.log) | A directly checkable witness for $2^{80}$, plus the sample and rejection tests. |
 
-The [release](https://github.com/yxchen-leo/pollock-octahedral-conjecture/releases/tag/v1.0.0) also includes `row-logs.zip`. It holds 118 first-pass text files for each method and the two final logs. Logs use ASCII with LF endings.
+The [release](https://github.com/yxchen-leo/pollock-octahedral-conjecture/releases/tag/v1.1.0) also includes `row-logs.zip`. It holds 118 first-pass text files for each method and the two final logs. Logs use ASCII with LF endings.
 
 ## Reading a row
 

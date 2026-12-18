@@ -8,11 +8,11 @@ type: software
 authors:
   - family-names: Chen
     given-names: Yanxi
-version: 1.0.0
+version: 1.1.0
 date-released: '2026-12-18'
-abstract: The manuscript gives a computer-assisted argument for sums of seven octahedral numbers and the sharp
-  positive cutoff 251. The software recomputes both finite proofs, checks a partial Lean formalization and
-  records its three explicit inputs.
+abstract: A computer-assisted proof of the seven-octahedral-number conjecture and the sharp positive cutoff
+  251. Lean verifies the finite range through 1475643280855662681412611. The all-integer Lean statements
+  assume regularity of 95 forms and the finite cover.
 keywords:
   - octahedral numbers
   - Pollock conjecture
@@ -28,6 +28,6 @@ preferred-citation:
     - family-names: Chen
       given-names: Yanxi
   year: 2026
-  notes: Manuscript, 18 December 2026, version 1.0.0. All rights reserved.
+  notes: Manuscript, 18 December 2026, version 1.1.0. All rights reserved.
   url:
-    https://github.com/yxchen-leo/pollock-octahedral-conjecture/blob/v1.0.0/output/pdf/PollockOctahedral.pdf
+    https://github.com/yxchen-leo/pollock-octahedral-conjecture/blob/v1.1.0/output/pdf/PollockOctahedral.pdf

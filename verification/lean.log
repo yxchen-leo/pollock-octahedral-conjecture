@@ -8,6 +8,7 @@ COMPILE PrecisionLift
 COMPILE RegularTransfer
 COMPILE OctahedralSharp
 COMPILE FiveTransfer
+COMPILE FourBands
 COMPILE Solution
 COMPILE Audit
 AXIOMS Octahedral.oct_step propext
@@ -72,10 +73,32 @@ AXIOMS Octahedral.shift_iff Classical.choice Quot.sound propext
 AXIOMS Octahedral.shifted_cutoff Quot.sound propext
 AXIOMS Octahedral.shifted_bit_iff Classical.choice Quot.sound propext
 AXIOMS Octahedral.shift_five_iff Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.empty Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.seed Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.addShifts_ok Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.sound_calc Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.band Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.band1 Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.five1 Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.band2 Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.five2 Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.band3 Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.five3 Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.band4 Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.five4 Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.band5 Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.five5 Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.all_five Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.shifted_five Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.nonnegative_five Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.finite_positive_closed Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.finite_closed Classical.choice Quot.sound propext
 AXIOMS Octahedral.pollock_positive Classical.choice Quot.sound propext
 AXIOMS Octahedral.pollock Classical.choice Quot.sound propext
 AXIOMS Octahedral.a131280 Classical.choice Quot.sound propext
 AXIOMS Octahedral.positive_exceptions Classical.choice Quot.sound propext
+AXIOMS Octahedral.shifted_five Classical.choice Quot.sound propext
+AXIOMS Octahedral.nonnegative_five Classical.choice Quot.sound propext
 AXIOMS Octahedral.finite_checked Classical.choice Quot.sound propext
 AXIOMS Octahedral.obstructions Classical.choice Quot.sound propext
 AXIOMS Octahedral.exact_small_exceptions Classical.choice Quot.sound propext
@@ -84,6 +107,8 @@ MATCH Octahedral.pollock_positive
 MATCH Octahedral.pollock
 MATCH Octahedral.a131280
 MATCH Octahedral.positive_exceptions
+MATCH Octahedral.shifted_five
+MATCH Octahedral.nonnegative_five
 MATCH Octahedral.finite_checked
 MATCH Octahedral.obstructions
 MATCH Octahedral.exact_small_exceptions

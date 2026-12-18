@@ -14,7 +14,7 @@ python -B scripts/check_records.py
 
 These checks read the tracked files, compare SHA-256 values, match the list of forms in the code and the Lean definitions, verify small examples, reconstruct the level totals and count the lifts of every pending class. The [manifest](../verification/manifest.json) records the versions and scope.
 
-For the first-pass logs, download `row-logs.zip` and `SHA256SUMS.txt` from the [release](https://github.com/yxchen-leo/pollock-octahedral-conjecture/releases/tag/v1.0.0). The release checksum file covers the three downloadable artifacts. The repository's [checksum file](../verification/SHA256SUMS) covers the tracked sources and records. With the row archive in the current directory run
+For the first-pass logs, download `row-logs.zip` and `SHA256SUMS.txt` from the [release](https://github.com/yxchen-leo/pollock-octahedral-conjecture/releases/tag/v1.1.0). The release checksum file covers the three downloadable artifacts. The repository's [checksum file](../verification/SHA256SUMS) covers the tracked sources and records. With the row archive in the current directory run
 
 ```sh
 python -B scripts/check_records.py --archive row-logs.zip
@@ -48,7 +48,7 @@ The JSON field `local` consists of three lists in order $2,3,5$. In each list th
 python -B scripts/verify_all.py --part short
 ```
 
-This compiles and runs four finite-sum computations and reconstructs the two local tables by different methods. Expect 8,989,695 and 176,145,788 checked table entries. The script compares its outputs to the saved records. To run one part at a time, use `--part finite` or `--part tables`.
+This runs four finite-sum programs in C, checks the [four-sum bands](four-sum-bands.md) with Python integers and reconstructs the two local tables by different methods. For just the interval argument without a C compiler, run `python -B scripts/check_bands.py`. Expect 8,989,695 and 176,145,788 checked table entries. The script compares its outputs to the saved records. To run one part at a time, use `--part finite` or `--part tables`.
 
 ## 4. Recompute the cover
 
@@ -72,7 +72,7 @@ The expected transition is 724,992 initial cell-class pairs, then 2,029 pending 
 
 ## 5. Replay Lean and rebuild the paper
 
-See [the Lean guide](lean-bridge.md) for the pinned dependencies and the exact three inputs. For the paper use Tectonic or XeLaTeX with the AMS, geometry, mathtools, booktabs, microtype, xcolor, TikZ and hyperref packages.
+See [the Lean guide](lean-bridge.md) for the pinned dependencies and the two remaining inputs. For the paper use Tectonic or XeLaTeX with the AMS, geometry, mathtools, booktabs, microtype, xcolor, TikZ and hyperref packages.
 
 ```sh
 python -B scripts/build_paper.py

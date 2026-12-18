@@ -2,12 +2,11 @@ Tectonic 0.17.0+20260731
 SOURCE_DATE_EPOCH=1797552000
 python -B scripts/build_paper.py --cached
 python -B scripts/package_arxiv.py
-PASS tectonic PollockOctahedral.pdf (146491 bytes)
+PASS tectonic PollockOctahedral.pdf (150205 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
 PASS build/paper-source.zip (12 TeX files)
-The separate build and tracked PDF have identical bytes.
-14 pages rendered and inspected. Title and author metadata checked.
+A second build and the tracked PDF have identical bytes.
+15 pages rendered and inspected. Title and author metadata checked.
 19 embedded font programs and 15 distinct external links.
-The Windows build emitted a Fontconfig message about the default configuration.
-All font descriptors have embedded streams. No unresolved cross-references.
-SHA-256 88652f116516e5a1dd874b7f8d442a1fee499e6ff1f1293a8cd699cec6cfd4a3
+No unresolved cross-references.
+SHA-256 863f88745e008bcf57c90a604971eac97fc9df890e24d3ec51b4ae4f43d1e550

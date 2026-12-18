@@ -1,5 +1,14 @@
 # Version history
 
+## v1.1.0 — 18 December 2026
+
+The finite proof is now checked in Lean beyond the start of the large range.
+
+- [Section 8.3](paper/sections/08-audit.tex) and [FourBands.lean](lean/FourBands.lean) give five intervals of four-sums that imply the required five-sum statement. A [Python check](scripts/check_bands.py) reproduces the intervals without a compiler.
+- `ShiftedFive` and the unshifted five-sum assertion with zero allowed are theorems. The four all-range declarations now take only `JonesPall` and `H3`. Code calling them should omit the old first argument.
+- The unconditional bound in `finite_checked` rises from $101926714406744$ to $1475643280855662681412611$. The new audit covers 91 named theorems and nine independent type specifications.
+- The large-range tables, cover program, full runs, row logs and numerical conclusions are unchanged. The workflow now uses a pinned Node 24 checkout action.
+
 ## v1.0.0 — 18 December 2026
 
 Initial public preprint and replication package.
@@ -7,7 +16,7 @@ Initial public preprint and replication package.
 - A finite covering argument from $2^{80}$ and an overlapping argument below it, including the positive threshold 251 and the two sharpness examples.
 - Both shifted and unshifted five-sum computations, the regular-form lists, two traversals and numerical records for all rows.
 - A single-input search and a separate substitution checker.
-- A partial Lean formalization with 69 checked theorems and seven compiled statement comparisons. The three inputs to the all-range implications are identified in the [scope document](docs/lean-bridge.md).
+- A partial Lean formalization with 69 checked theorems and seven compiled statement comparisons. The three inputs to the all-range implications are identified in the [v1.0.0 scope document](https://github.com/yxchen-leo/pollock-octahedral-conjecture/blob/v1.0.0/docs/lean-bridge.md).
 - A PDF, a TeX-only archive, an archive of the raw row logs and their release hashes.
 
 The preprint is available for independent review. A separate Left to Solve submission covers a reduction.
