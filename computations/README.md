@@ -2,6 +2,8 @@
 
 Run [scripts/verify_all.py](../scripts/verify_all.py) from the repository root to recompute and compare the records. The Python code uses only the standard library. The C code uses C11 and the GCC/Clang extension `__int128`. The wrapper uses signed overflow traps. See the [reproduction guide](../docs/reproduction.md) for commands and the [paper](../output/pdf/PollockOctahedral.pdf) for proofs.
 
+The [additional covering implementation](independent/) added after v1.1.0 takes the 95 triples from the Lean statement. It does not import the two original traversals or their table builder. See its [argument and commands](../docs/independent-cover.md).
+
 ## Finite intervals
 
 [check_positive.py](check_positive.py) computes the small sets, the exact exceptions, the two translated-interval extensions and the overlap. All the long computations below include the upper endpoint $2^{38}-1$.

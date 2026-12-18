@@ -1,5 +1,9 @@
 # Version history
 
+## Additional covering check · 18 December 2026
+
+[Independent implementation and argument](docs/independent-cover.md) for the same finite lemma, with the [complete strip logs](verification/independent/strips.txt). The manuscript, its tagged release, the first two traversals and the Lean sources are unchanged. The additional check does not remove either Lean hypothesis.
+
 ## v1.1.0 — 18 December 2026
 
 The finite proof is now checked in Lean beyond the start of the large range.

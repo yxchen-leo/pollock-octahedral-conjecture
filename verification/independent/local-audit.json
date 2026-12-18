@@ -1,0 +1,19 @@
+{
+  "triples": 1322,
+  "forms": 95,
+  "substitutions": 1493,
+  "distinct_scaled_forms": 596,
+  "profiles": 78,
+  "entries": 1229486440,
+  "checked_moduli": [
+    4096,
+    2187,
+    125
+  ],
+  "orbits": [
+    44,
+    15,
+    7
+  ],
+  "sha256": "714ba4804447a6717bb05bc1c1311f0ec73e435a54d70763a2ab223527cf4b40"
+}

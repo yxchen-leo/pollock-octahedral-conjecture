@@ -4,6 +4,7 @@
 | --- | --- |
 | [manifest.json](manifest.json) | Version, computational totals, tool versions, scope, dates and theorem names. |
 | [SHA256SUMS](SHA256SUMS) | SHA-256 of every tracked file except this checksum list. Paths are relative to the repository root. |
+| [independent/verified.json](independent/verified.json), [strip logs](independent/strips.txt) | Additional traversal after v1.1.0 with separately generated geometry and local predicates. See the [argument and replication commands](../docs/independent-cover.md) and the [table audit](independent/local-audit.json). |
 | [paper.log](paper.log) | PDF and source archive checks. |
 | [bands.json](bands.json) | Layer sizes and digests, the five intervals, and all endpoints. Recompute with [check_bands.py](../scripts/check_bands.py). |
 | [lean.log](lean.log) | Clean compilation, 91 axiom lists, nine type comparisons and fresh replay. |

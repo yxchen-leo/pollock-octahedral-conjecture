@@ -1,0 +1,21 @@
+{
+  "source_digests": {
+    "verify_independent.c": "815f63aa84250c0cbdf72e4618dceae29aba7faba86d6b2bc78c77e49f50e8cd",
+    "independent.py": "96767b8cc78a1937361cc309f49706ddfd55c17d16227b9444a3e6c4d723b033",
+    "run_independent.py": "c09454183c5ab214caa259242ef454897d4b9eeaa093ec5c0aac2f6870cdf0ae"
+  },
+  "selection": {
+    "regular": 95,
+    "input_sha256": "5526078bbfc8caebd034e0559f16ace1b05f9b991a3a439b60562f9cec380b8e",
+    "scale_max": 648,
+    "spread_max": 36,
+    "proposed": 1322,
+    "forms": 1322,
+    "chosen_pairs": 1493,
+    "distinct_pairs": 596,
+    "profiles": 78,
+    "prime_power_tests": 285,
+    "header_digest": "714ba4804447a6717bb05bc1c1311f0ec73e435a54d70763a2ab223527cf4b40",
+    "substitutions_digest": "7f760257b29647180f1f3fa4fa016ca8b201f0f1f65b42bd78d685cecd2a2017"
+  }
+}

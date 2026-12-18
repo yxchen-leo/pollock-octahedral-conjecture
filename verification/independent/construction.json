@@ -1,0 +1,14 @@
+{
+  "regular": 95,
+  "input_sha256": "5526078bbfc8caebd034e0559f16ace1b05f9b991a3a439b60562f9cec380b8e",
+  "scale_max": 648,
+  "spread_max": 36,
+  "proposed": 1322,
+  "forms": 1322,
+  "chosen_pairs": 1493,
+  "distinct_pairs": 596,
+  "profiles": 78,
+  "prime_power_tests": 285,
+  "header_digest": "714ba4804447a6717bb05bc1c1311f0ec73e435a54d70763a2ab223527cf4b40",
+  "substitutions_digest": "7f760257b29647180f1f3fa4fa016ca8b201f0f1f65b42bd78d685cecd2a2017"
+}

@@ -1,0 +1,12 @@
+{
+  "tests": 69888,
+  "seed": 331005,
+  "rounds": 32,
+  "active": 18374,
+  "retained_states_at_five": 50,
+  "sign_pairs": 4,
+  "expansion_indices": 2184,
+  "total_indices": 2184,
+  "input_digest": "58e3e15716f3366f84bf346d1734df375726a4d5c449dc7f835b08b9a022dbc8",
+  "output_digest": "0b33e88357f9eb603125b96d4d62d25065bcb64c62939b7573239c591f8acd6e"
+}

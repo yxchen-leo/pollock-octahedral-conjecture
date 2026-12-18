@@ -22,6 +22,8 @@ Allowing the index zero gives the usual formulation with at most seven summands,
 
 Both traversals start with 724,992 cell and residue-class pairs. They leave the same 2,029 cases for refinement. All 4,576 lifts of those cases are accounted for, with zero outstanding. The implementations share the geometric tests and table data. The [reproduction guide](docs/reproduction.md) distinguishes the independent computations from the shared components.
 
+**Additional verification after v1.1.0.** A [third implementation](docs/independent-cover.md) regenerates the allowed substitutions and all local tables from the 95 triples in the Lean statement. It uses new integer geometry routines and a different polynomial at the odd primes. It completed 2,936,672 box tests with zero cases left. The [strip logs](verification/independent/strips.txt) give the area for each of the 44 derivative classes. This is a further external computation in the same project. The paper and Lean theorems at v1.1.0 are unchanged.
+
 ## Check one example first
 
 At $n=2^{80}$ the seven indices may be taken to be

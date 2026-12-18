@@ -4,6 +4,8 @@ Run the commands from the repository root. Python 3.10 or newer is sufficient fo
 
 The release was checked with Python 3.13.13 on Windows x86-64 using Clang 22.1.4 through the Lean toolchain's `leanc` driver. The driver selects a small C-runtime interface on that toolchain. In a normal C installation use `cc`, `gcc` or `clang`. Pass `--cc` to override the compiler. A nonzero return from the verifier means that the requested verification did not finish successfully.
 
+The guide below describes the tagged manuscript and its two large-range traversals. A [further verification](independent-cover.md) on the main branch has its own program, logs and reproduction commands.
+
 ## 1. Check what was distributed
 
 ```sh
