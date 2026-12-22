@@ -1,0 +1,10 @@
+{
+  "files": {
+    "reductions/oeis-a282349.R1.H2.R1.H2.R2.H3.R1.H4.R1.lean": "f493a4fe52c47ff4fc4c53811fe698c2cb46be79470025d602985acb04903230",
+    "proofs/oeis-a282349.R1.H2.R1.H2.R2.H3.R1.H4.R1.H1.lean": "15d84736325ad3cb3d31c630a256472c926adc8df46a76cf0d53b0654980ec23",
+    "proofs/oeis-a282349.R1.H2.R1.H2.R2.H3.R1.H4.R1.H2.lean": "936c9c98424dcac1b336faad54dfa97a4a71aeaa310d86f00da535e0d3a60014",
+    "proofs/oeis-a282349.R1.H2.R1.H2.R2.H3.R1.H4.R1.H3.lean": "a8cea2708356606aec4db55bbce6076bde6e52ea3f4c13254328184adafb671b",
+    "Grid.lean": "e3697076ae216f58bb0a76eaf3f4f17aba119034a6caafb552b45e78d1322078"
+  },
+  "assembled_sha256": "e3697076ae216f58bb0a76eaf3f4f17aba119034a6caafb552b45e78d1322078"
+}
