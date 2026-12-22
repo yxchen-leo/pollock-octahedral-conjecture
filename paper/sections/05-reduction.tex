@@ -105,6 +105,12 @@ Thus the seven indices can be taken to be
  67282017,&67108846,&67108882.&
  \end{array}
 \]
-One can verify this example by substitution alone. The equality is
-also checked directly in \file{OctahedralSharp.lean}.
+Here $s=2$ and $e=189901784287455915$. The integer rounding gives
+$y=60972449$ and $z=207463006$, so $c=R-1$. For the residue
+$r=22782$ we can use $(h,g)=(1,(3,3,4))$. The file
+\file{verification/threshold.json} gives the $16$, $9$ and $25$
+local vectors for the lifts at $2$, $3$ and $5$.
+The check of these parameters and all the lifts in
+\file{scripts/PaperAlignment.lean} is separate from the direct
+check of the seven-term equality in \file{OctahedralSharp.lean}.
 \end{exmp}

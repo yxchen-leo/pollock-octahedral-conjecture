@@ -25,4 +25,12 @@ https://github.com/yxchen-leo/record-lattice-triangles/tree/v1.0.1
 https://github.com/yxchen-leo/planar-cosine-sums
 https://github.com/yxchen-leo/powers-of-two-traces
 
+Third-party source code
+lean/Extension/ThreeSquaresLib/ contains five Lean source files from
+Juan Pablo Traverso Gianini's formalization of the Gauss-Legendre
+three-square theorem, reproduced under the Apache License, Version 2.0.
+The upstream license is included in lean/Extension/ThreeSquaresLib/LICENSE.
+The source text is unchanged apart from LF normalization.
+https://github.com/jtraverso/three-squares-gauss-legendre/tree/783ec66b0db2ff2acf75cc2cd22a9e69737411b5
+
 Lean, Mathlib and other external tools retain their respective licenses.

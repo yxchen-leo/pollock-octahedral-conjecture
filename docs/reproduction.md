@@ -4,9 +4,9 @@ Run the commands from the repository root. Python 3.10 or newer is sufficient fo
 
 The release was checked with Python 3.13.13 on Windows x86-64 using Clang 22.1.4 through the Lean toolchain's `leanc` driver. The driver selects a small C-runtime interface on that toolchain. In a normal C installation use `cc`, `gcc` or `clang`. Pass `--cc` to override the compiler. A nonzero return from the verifier means that the requested verification did not finish successfully.
 
-The guide below describes the tagged manuscript and its two large-range traversals. A [further verification](independent-cover.md) on the main branch has its own program, logs and reproduction commands.
+Sections 1–4 cover the numerical computations from v1.1.0 and the current repository checks. A [third computation](independent-cover.md) has separate sources and logs. Section 5 describes the new Lean formalization and the working manuscript.
 
-## 1. Check what was distributed
+## 1. Check the local record
 
 ```sh
 python -B scripts/verify_release.py
@@ -14,7 +14,7 @@ python -B scripts/check_interfaces.py
 python -B scripts/check_records.py
 ```
 
-These checks read the tracked files, compare SHA-256 values, match the list of forms in the code and the Lean definitions, verify small examples, reconstruct the level totals and count the lifts of every pending class. The [manifest](../verification/manifest.json) records the versions and scope.
+These checks read the tracked files, compare SHA-256 values, match the list of forms in the code and the Lean definitions, verify small examples, reconstruct the level totals and count the lifts of every pending class. The [manifest](../verification/manifest.json) records the versions and scope. The release checker also verifies the 17 statement links, 33 formula links, four tables, five dependency walks, all generated replay rows and the third traversal's strip records. The Lean commands in Section 5 verify the proofs themselves.
 
 For the first-pass logs, download `row-logs.zip` and `SHA256SUMS.txt` from the [release](https://github.com/yxchen-leo/pollock-octahedral-conjecture/releases/tag/v1.1.0). The release checksum file covers the three downloadable artifacts. The repository's [checksum file](../verification/SHA256SUMS) covers the tracked sources and records. With the row archive in the current directory run
 
@@ -74,19 +74,26 @@ The expected transition is 724,992 initial cell-class pairs, then 2,029 pending 
 
 ## 5. Replay Lean and rebuild the paper
 
-See [the Lean guide](lean-bridge.md) for the pinned dependencies and the two remaining inputs. For the paper use Tectonic or XeLaTeX with the AMS, geometry, mathtools, booktabs, microtype, xcolor, TikZ and hyperref packages.
+See [the Lean guide](lean-bridge.md) for dependency setup and the distinction between checking the proof of the general implication and checking the entire grid. For the paper use Tectonic or XeLaTeX with the AMS, geometry, mathtools, booktabs, microtype, xcolor and hyperref packages.
 
 ```sh
+python -B scripts/check_paper_map.py
+python -B scripts/check_gram.py --lean
+python -B scripts/check_regularity.py
+python -B lean/Extension/check.py --full --jobs 4
 python -B scripts/build_paper.py
 python -B scripts/package_arxiv.py
 ```
 
-These commands write the rebuilt PDF and the TeX-only archive to `build/`. The packaging script performs no submission. Use `--cached` on the build command to require an existing Tectonic cache. The release used Tectonic 0.17.0+20260731 and `SOURCE_DATE_EPOCH=1797552000`. Different engine versions and fonts may change PDF bytes.
+The [regularity index](regularity.md) lists all 102 forms. The [transfer check](../scripts/check_regularity.py) evaluates the matrices on six vectors and enumerates the return classes using the full congruence modulus and denominator. It includes all 14 original cases, the conditional implications with their hypotheses supplied and the seven forms outside the cover.
+
+The [Gram matrix check](../scripts/check_gram.py) derives the local restrictions directly, tests every permitted class for the auxiliary prime construction and enumerates the remaining matrices in Table 4. Its arithmetic uses no generated Lean data. It compares both counts with the Lean declarations. With `--lean` it also runs the separate proof of these counts in [PaperCounts](../scripts/PaperCounts.lean), including a fresh replay. Omitting that flag runs just the Python checks. The last two commands write the rebuilt PDF and the TeX-only archive to `build/`. The packaging script performs no submission. Use `--cached` on the build command to require an existing Tectonic cache. The working PDF uses Tectonic 0.17.0+20260731 with the reproducible timestamp `SOURCE_DATE_EPOCH=1797897600` (22 December 2026, UTC). Version 1.1.0 used `1797552000`. Different engine versions and fonts may change PDF bytes.
 
 ## Independent review priorities
 
-1. Check the 95 regular triples against the cited table and verify the high-valuation argument in Lemma 3.4.
+1. Check the 102 triples in the transcribed table, including the 95 used by the covering, and verify the high-valuation argument in Lemma 3.4.
 2. Trace an actual input through equations (6.4)–(6.9), including division by 3 with one more digit and the loss of precision at 2.
 3. Check that a common pair of parameters is required at the three primes, and that the intersection over missing digits is applied in the right order.
 4. Inspect the proof that passing a rectangle covers every microcell. Review the modular child enumeration, integer widths and the treatment of exhausted work budgets.
 5. Compare the two finite-interval algorithms, in particular truncation and the exact upper endpoints. Review the distinction between the nonnegative and shifted intervals.
+6. Inspect the vector form of the finite cover and the [separate transcriptions](../scripts/PaperAlignment.lean). Check that the 27 next-digit triples are exhausted, that a single-root test keeps enough precision, and that every required bit of the grid is covered.

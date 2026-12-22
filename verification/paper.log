@@ -1,12 +1,14 @@
 Tectonic 0.17.0+20260731
-SOURCE_DATE_EPOCH=1797552000
-python -B scripts/build_paper.py --cached
-python -B scripts/package_arxiv.py
-PASS tectonic PollockOctahedral.pdf (150205 bytes)
-No missing characters, overfull boxes or unresolved references in final log.
-PASS build/paper-source.zip (12 TeX files)
-A second build and the tracked PDF have identical bytes.
-15 pages rendered and inspected. Title and author metadata checked.
-19 embedded font programs and 15 distinct external links.
-No unresolved cross-references.
-SHA-256 863f88745e008bcf57c90a604971eac97fc9df890e24d3ec51b4ae4f43d1e550
+SOURCE_DATE_EPOCH=1797897600
+FORCE_SOURCE_DATE=1
+python -B scripts/build_paper.py --cached --out output/pdf/PollockOctahedral.pdf
+python -B scripts/package_arxiv.py --out build/pollock-lean-local/layout-final/paper-source.zip
+PASS PollockOctahedral.pdf (188492 bytes)
+PASS paper-source.zip (13 TeX files, 33972 bytes)
+Separate clean builds from paper/ and the extracted TeX archive match the PDF byte for byte.
+Final logs have no warnings, missing characters, overfull or underfull boxes or unresolved references.
+21 pages rendered and inspected. Title, author, subject and date metadata checked.
+19 embedded font programs, 20 external links and 134 internal links to 68 destinations.
+All 54 labels match the manuscript index and the final TeX auxiliary file.
+PDF SHA-256 bdf189ea0824e3504afa38cff81eba378b7ab5c8aed2f708a4264feb3a1611b3
+TeX ZIP SHA-256 243b555be45ea17fac510fe4d740aa039d33047f284e7ba322437999648dd6de

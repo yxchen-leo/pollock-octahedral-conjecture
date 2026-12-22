@@ -1,7 +1,7 @@
-\section{Replication and proof status}\label{sec:audit}
+\section{Replication of the two traversals and the finite range}\label{sec:audit}
 
 \subsection{Inputs and programs}
-The \href{https://github.com/yxchen-leo/pollock-octahedral-conjecture/tree/v1.1.0}{versioned repository}
+The \href{https://github.com/yxchen-leo/pollock-octahedral-conjecture/tree/v1.1.0}{v1.1.0 archive}
 provides a directory \file{computations/} with the Python and C
 sources and the two lists \file{forms1.json} and \file{forms2.json}.
 Each record consists of $f$ and pairs $(h,g)$. For each regular
@@ -136,7 +136,7 @@ This interval ends just before the lower endpoint in $S_5$ obtained
 from the first row. The masks and their sizes computed by the script
 are never read by Lean.
 
-\subsection{Remaining inputs in Lean}
+\subsection{Interfaces with the large range}
 The kernel also checks the obstructions at $17$ and $250$, the
 count of $85$ exceptions up to $250$ and Example~\ref{ex:cutoff}.
 The large-range proof uses the integer formulation of
@@ -154,18 +154,7 @@ permits any positive lower bound on the coefficients in place of
 their minimum and drops the bound $240$. One can reorder $f$ to
 match $g$ in \eqref{eq:compatible}.
 \end{itemize}
-These premises are discharged in the mathematical argument outside
-Lean. The kernel replays the finite proof and the implications. The
-covering computation and the regularity theorem remain external.
-
-\subsection*{Acknowledgments and disclosure}
-The Left to Solve discussions helped identify the target and the
-finite range. The interval extension by successive gaps already
-appears in a note by \texttt{thehalvo} \cite{Gap}. The submission
-by \texttt{ddanila} \cite{Earlier} studies equal centres via three
-squares and a density estimate. Our earlier work \cite{Prior}
-gave a bound of $10^{300}$ for the positive statement. The present
-covering argument brings the two ranges into overlap. OpenAI Codex
-(\texttt{gpt-6.3-astra}) assisted with mathematical development,
-searches, programming, formalization, and preparation of this
-manuscript. This preprint is presented for independent review.
+Version 1.1.0 leaves these premises explicit in Lean. The next
+section gives separate Lean arguments for the two inputs. The
+archived implications can thus be used without changing their
+statements.

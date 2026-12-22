@@ -44,8 +44,11 @@ For fixed $f,b,d$, the first cubic test is a lower bound on $j$
 and the second is an upper bound. One can find the ends of this
 interval by comparing integer cubes, then move the first endpoint
 up to the required class modulo $4$. The calculation multiplies
-lengths by $R$ and cubes by $R^3$. It rechecks
-\eqref{eq:corners} at both ends of every interval used.
+lengths by $R$ and cubes by $R^3$. It rechecks the lower
+corner at the smallest permitted $j$ and the upper corner at
+the right endpoint, even if this endpoint is outside the
+required residue class. Monotonicity then gives
+\eqref{eq:corners} throughout the interval.
 
 \subsection{The congruence at two}
 Set $S=Rs$, $W=S/v$ and $A=6x^2+1$. For convenience define
@@ -79,6 +82,11 @@ of $A$ modulo $2^{J_2+1}$ suffices since $j$ is even. We enumerate
 the image of $x\mapsto 6x^2+1$ modulo this power, obtaining $12$
 and $44$ classes respectively.
 
+In fact $3qM_*$ is an integer since the right side of
+\eqref{eq:direct} is divisible by $4$. The definition of $M_*$
+gives $4WqM_*\in\Z$, and $3\nmid W$. Hence $qM_*\in\Z$ by
+B\'ezout's identity. This argument also applies when $M_*<0$.
+
 \subsection{Local coordinates at three and five}
 For either odd prime under consideration define
 \[
@@ -100,7 +108,8 @@ So $T$ is $3$-integral. The condition
 \begin{equation}\label{eq:integral}
                            T\equiv0\pmod {3^b}
 \end{equation}
-makes $M_*$ integral at $3$, hence in $\Z$.
+is equivalent to $M_*\in\Z$. Indeed, $qM_*$ is an integer and
+$S^2$ is a unit at $3$, so the test amounts to $q\mid qM_*$.
 We test the form at $3,5$ with local target $T/q=M_*/S^2$.
 Multiplication by $S^2$ preserves the tests at those primes.
 

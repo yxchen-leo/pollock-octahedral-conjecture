@@ -1,0 +1,566 @@
+{
+  "statements": [
+    [
+      "thm:main",
+      "Both seven-term statements and the two optimality equivalences.",
+      "Complete.manuscript_main",
+      [
+        "Complete.pollock",
+        "Complete.pollock_positive",
+        "Complete.optimal_count",
+        "Complete.optimal_threshold",
+        "Complete.at_most_seven",
+        "Complete.optimal_at_most",
+        "Paper.at_most_seventeen",
+        "scripts/PolynomialStatement.lean",
+        "scripts/PolynomialCheck.lean"
+      ]
+    ],
+    [
+      "lem:extend",
+      "Shifted intervals extend at the exact gap bound, including equality.",
+      "Paper.extend",
+      [
+        "extend_positive",
+        "oct_step"
+      ]
+    ],
+    [
+      "lem:small",
+      "All three shifted inclusions, the obstruction at 243 and the zero-allowed check through 250.",
+      "Paper.small",
+      [
+        "Bands.all_five",
+        "small_zero",
+        "sharp"
+      ]
+    ],
+    [
+      "prop:small",
+      "Positive interval through 1475643280855662681412611 and exactly 85 exceptions up to 250.",
+      "Paper.small_range",
+      [
+        "Paper.six_interval",
+        "Paper.seven_interval",
+        "exception_iff",
+        "Paper.listed_exceptions"
+      ]
+    ],
+    [
+      "thm:JP",
+      "Integral representation for every entry of Table I from all prime-adic representations. Real solubility is automatic for a positive target.",
+      "Paper.jones_pall",
+      [
+        "Seven.inventory",
+        "Seven.tableI_regular",
+        "Paper.local_iff"
+      ]
+    ],
+    [
+      "def:local",
+      "Every lift to the fixed modulus must be represented, with coordinates reduced to that modulus.",
+      "Grid.Lifts",
+      [
+        "Grid.scaled_iff",
+        "Profiles.allLifts_iff"
+      ]
+    ],
+    [
+      "lem:square",
+      "A unit congruent to one modulo the stated prime power has a square root in the p-adic integers.",
+      "PadicBridge.unit_square",
+      [
+        "PadicBridge.compact_lift",
+        "square_lift"
+      ]
+    ],
+    [
+      "lem:regular",
+      "The three fixed-precision tests for a listed form give an integral representation, including target zero.",
+      "Paper.regular_tests",
+      [
+        "Mordell.h2",
+        "regular_input",
+        "all_precision"
+      ]
+    ],
+    [
+      "def:compatible",
+      "One positive multiplier triple after a permutation and one common pair for all three tests.",
+      "Paper.Compatible",
+      [
+        "Paper.Admissible",
+        "Paper.admissible_iff",
+        "Grid.positive_substitution"
+      ]
+    ],
+    [
+      "cor:local",
+      "An admissible residue gives an integer vector for the original order of the coefficients.",
+      "Paper.local_corollary",
+      [
+        "Paper.compatible_diagonal"
+      ]
+    ],
+    [
+      "ex:mix",
+      "Two substitutions work at different primes. The least positive integral value of the form (4,6,9) is 4, so 1 has no representation.",
+      "Paper.mixed_profiles",
+      [
+        "Profiles.mixed_witness"
+      ]
+    ],
+    [
+      "lem:cover",
+      "Exact vector statement, with the attained minimum, entries at most 240 and the three bounded modular inputs.",
+      "Complete.manuscript_cover",
+      [
+        "Paper.FiniteCover",
+        "Paper.Witness",
+        "Paper.exact_witness",
+        "Complete.finite_cover",
+        "Complete.cover"
+      ]
+    ],
+    [
+      "prop:large",
+      "Lemma 4.1 gives seven positive indices from 2^80. `Complete.manuscript_cover` proves the premise, and `Complete.large` gives the unconditional conclusion.",
+      "Paper.large_from_cover",
+      [
+        "Complete.manuscript_cover",
+        "Paper.cover_to_H3",
+        "Complete.large",
+        "large_pos"
+      ]
+    ],
+    [
+      "ex:cutoff",
+      "The ternary quotient, three square coordinates and seven explicit indices at 2^80. The Lean check also verifies the choice of scale and shift, the integer rounding, both corners and all 50 local witnesses.",
+      "Paper.cutoff_quotient",
+      [
+        "at_threshold"
+      ]
+    ],
+    [
+      "lem:sound",
+      "Passing the direct traversal implies the full vector witness for every input in the rectangle and derivative class.",
+      "Paper.direct_witness",
+      [
+        "Direct.direct_sound",
+        "Direct.tree_sound",
+        "Direct.removal_sound"
+      ]
+    ],
+    [
+      "lem:divisor",
+      "A right divisor with prime norm in either of the two orders, with the coordinate divisibility condition.",
+      "Rotation.divisor",
+      [
+        "Rotation.Right",
+        "Rotation.short",
+        "Rotation.divisor_descent"
+      ]
+    ],
+    [
+      "lem:arm",
+      "One root and two reduced coefficients suffice to recover the full congruence after scaling at three.",
+      "Grid.undo_three",
+      [
+        "Grid.arm_identity",
+        "Grid.test_precision_zero",
+        "Grid.arm_pass"
+      ]
+    ]
+  ],
+  "equations": [
+    [
+      "eq:target",
+      "Seven ordered nonnegative indices. The series counts the same tuples.",
+      "Complete.pollock",
+      [
+        "Series.ordered_count",
+        "Complete.a282349",
+        "Complete.a131280",
+        "Paper.at_most_iff",
+        "Paper.remove_zero_indices",
+        "Paper.positive_value"
+      ]
+    ],
+    [
+      "eq:pair",
+      "Symmetric pair identity for signed integer indices.",
+      "Paper.pair_identity",
+      [
+        "Paper.scale_signed",
+        "oct_pair"
+      ]
+    ],
+    [
+      "eq:M",
+      "The quotient is rational. A signed integer vector meeting the strict upper bound gives seven positive indices.",
+      "Paper.integer_vector",
+      [
+        "Paper.ternaryTarget",
+        "from_form",
+        "force_coord",
+        "pos_pairs",
+        "transfer"
+      ]
+    ],
+    [
+      "eq:digits",
+      "Fixed table moduli and the number of extra digits in the lifting argument.",
+      "Paper.Tests",
+      [
+        "eps",
+        "all_precision"
+      ]
+    ],
+    [
+      "eq:tests",
+      "All three tests on the very same scaled form.",
+      "Paper.regular_tests",
+      [
+        "Grid.Local",
+        "Paper.square_invariance"
+      ]
+    ],
+    [
+      "eq:compatible",
+      "The coordinate equations and positivity of each scale factor.",
+      "Paper.Compatible",
+      [
+        "Grid.Matches",
+        "Grid.positive_substitution"
+      ]
+    ],
+    [
+      "eq:constants",
+      "Numeric constants in the finite statement and the modulus of its conclusion.",
+      "Paper.FiniteCover",
+      [
+        "Paper.Witness",
+        "H3"
+      ]
+    ],
+    [
+      "eq:inputs",
+      "The stated bounded inputs and the stronger version for unbounded modular parameters.",
+      "Paper.FiniteCover",
+      [
+        "Complete.finite_cover"
+      ]
+    ],
+    [
+      "eq:limits",
+      "The centre bounds, lower and upper shift bounds and the nonnegative residual c.",
+      "Grid.Region",
+      [
+        "Grid.region_of_corners",
+        "Paper.exact_witness"
+      ]
+    ],
+    [
+      "eq:lower",
+      "Lower cubic corner with the exact slack 2^29.",
+      "Grid.Region",
+      [
+        "Paper.corner_delta",
+        "Grid.unpack_corners"
+      ]
+    ],
+    [
+      "eq:upper",
+      "Upper cubic corner with the minimum coefficient cubed.",
+      "Grid.Region",
+      [
+        "Paper.corner_delta",
+        "Grid.unpack_corners"
+      ]
+    ],
+    [
+      "eq:congruence",
+      "The modulus is 12wB. The scaled quotient is joined at all three primes.",
+      "Paper.Witness",
+      [
+        "Grid.join_residues",
+        "Grid.restore_scale",
+        "lift_chart"
+      ]
+    ],
+    [
+      "eq:round",
+      "Real ceiling and floor agree with the integral coordinates, including equality at an endpoint.",
+      "Paper.round_eq",
+      [
+        "Paper.cut_bounds",
+        "Paper.Y_bounds",
+        "normalized"
+      ]
+    ],
+    [
+      "eq:delta",
+      "Monotonicity on the stated region and the two-corner bounds.",
+      "Paper.corner_delta",
+      [
+        "Paper.F_mono",
+        "cube_box"
+      ]
+    ],
+    [
+      "eq:normalized",
+      "The real expansion and the strict error margin.",
+      "Paper.normalized_real",
+      [
+        "Paper.margin_real",
+        "size_box"
+      ]
+    ],
+    [
+      "eq:exact",
+      "The signed numerator identity, then the quotient and its residue.",
+      "Paper.scaled_numerator",
+      [
+        "transfer",
+        "quotient_from_residue",
+        "Direct.direct_formula"
+      ]
+    ],
+    [
+      "eq:choice",
+      "Division by the dyadic scale is exact and the resulting positive scale divides C.",
+      "Paper.scale_divisors",
+      [
+        "Grid.scale_eq",
+        "Grid.Admitted",
+        "Direct.base_even"
+      ]
+    ],
+    [
+      "eq:corners",
+      "Integer endpoints give valid inequalities on the full rectangle.",
+      "Cover.Corners",
+      [
+        "Cover.corners_sound",
+        "Grid.region_of_corners"
+      ]
+    ],
+    [
+      "eq:micro",
+      "Containment of the whole unit grid square via strict upper endpoints on its lower left corner.",
+      "Direct.Contains",
+      [
+        "Grid.InSquare",
+        "Grid.tile_index"
+      ]
+    ],
+    [
+      "eq:direct",
+      "The signed auxiliary rational quotient after clearing the denominator.",
+      "Direct.direct_formula",
+      [
+        "Direct.signed_Pq",
+        "Direct.direct_denominator",
+        "Paper.aux_integral_product",
+        "Paper.aux_clear",
+        "Paper.aux_den"
+      ]
+    ],
+    [
+      "eq:two",
+      "The dyadic inverse formula holds for the rational quotient of either sign. Integer division by four precedes modular inversion.",
+      "Paper.aux_two",
+      [
+        "Paper.reduced_class",
+        "Paper.dyadic_quotient",
+        "Paper.dyadic_inverse",
+        "Paper.drop_mod",
+        "Direct.two_pass",
+        "Grid.drop_terms",
+        "Grid.pass_two",
+        "Cover.derivative_counts"
+      ]
+    ],
+    [
+      "eq:odd",
+      "The rational odd-prime expression and its cleared integer numerator.",
+      "Direct.odd_formula",
+      [
+        "Direct.odd_integer_num",
+        "Direct.test_iff",
+        "Direct.odd_pass",
+        "Paper.odd_three",
+        "Paper.odd_five",
+        "Paper.local_division"
+      ]
+    ],
+    [
+      "eq:integral",
+      "T is integral at three. The test for divisibility by q is equivalent to integrality of the auxiliary rational.",
+      "Paper.aux_three",
+      [
+        "Paper.aux_clear",
+        "Paper.local_three",
+        "Direct.base_trit",
+        "Direct.base_odd",
+        "Direct.shift_filter",
+        "Grid.join_residues"
+      ]
+    ],
+    [
+      "eq:states",
+      "Simultaneous representatives of the rational coordinates modulo 3^18 and 5 with the two allowed G residues.",
+      "Paper.state_parameters",
+      [
+        "Paper.parameters_at",
+        "Direct.coordinates",
+        "Direct.state",
+        "Direct.Passes",
+        "Paper.sizes"
+      ]
+    ],
+    [
+      "eq:filter",
+      "Equivalence of the divisibility test on the rational value T and the shift condition for positive b. Unique lifting of each root.",
+      "Paper.odd_filter",
+      [
+        "Direct.shift_filter",
+        "Direct.shifted",
+        "Cover.initial",
+        "Cover.unique_digit"
+      ]
+    ],
+    [
+      "eq:tensor",
+      "Disjunction of products after fixing a common compatible substitution.",
+      "Direct.Tensor",
+      [
+        "Grid.Local",
+        "Paper.admissible_iff"
+      ]
+    ],
+    [
+      "eq:low",
+      "Intersection over all completions of the lower digits.",
+      "Direct.ReducedTensor",
+      [
+        "Direct.more_digits",
+        "Direct.common_choice"
+      ]
+    ],
+    [
+      "eq:change",
+      "The rational change in T, the unique new digit and the equality between grouping nine pairs and testing 27 children, including depth zero.",
+      "Paper.odd_change",
+      [
+        "Direct.change_digit",
+        "Direct.change_exact",
+        "Direct.step_mod",
+        "Direct.required_digit",
+        "Paper.key_residue",
+        "Paper.new_candidate",
+        "Paper.grouped_iff",
+        "Paper.grouped_children"
+      ]
+    ],
+    [
+      "eq:gram",
+      "The Gram construction has determinant s times ℓ, including the extra case k = 2 for determinant 21.",
+      "Seven.form_det",
+      [
+        "Mordell.matrix_det",
+        "Mordell.first_minor",
+        "Seven.first",
+        "Mordell.determinant_bound",
+        "Mordell.classified",
+        "Seven.unique_reduced"
+      ]
+    ],
+    [
+      "eq:roots",
+      "Choose one root in each residue class modulo three at precision 3^19.",
+      "Grid.choose_roots",
+      [
+        "Grid.IsRoot",
+        "Grid.root_at"
+      ]
+    ],
+    [
+      "eq:vieta",
+      "Both Vieta relations over the residue ring, using unit differences.",
+      "Grid.vieta",
+      [
+        "Grid.distinct_units",
+        "Grid.frame_digits"
+      ]
+    ],
+    [
+      "eq:arm",
+      "The single-root test with qg = K and a common precision for the reduced coefficients.",
+      "Grid.test3",
+      [
+        "Grid.arm_pass",
+        "Grid.group_sound",
+        "Grid.frame_sound",
+        "Grid.verdict_sound"
+      ]
+    ],
+    [
+      "eq:tile",
+      "Index and half-open square for every integral coordinate pair.",
+      "Grid.tile_index",
+      [
+        "Grid.exhaust_sound",
+        "Grid.all_checked_sound",
+        "Grid.full_grid",
+        "Grid.tiles_h3"
+      ]
+    ]
+  ],
+  "tables": [
+    [
+      "tab:small",
+      "Every omission count and largest omission in the six rows, with a separate empty-set statement in the last case.",
+      "Omissions.shifted_stats_5",
+      [
+        "Omissions.shifted_stats_6",
+        "Omissions.shifted_stats_7",
+        "Omissions.octahedral_stats_5",
+        "Omissions.octahedral_stats_6",
+        "Omissions.octahedral_stats_7"
+      ]
+    ],
+    [
+      "tab:passes",
+      "Pass parameters and input-list counts belong to the C calculation.",
+      null,
+      [
+        "verification/tables.json",
+        "computations/tables.py",
+        "computations/check_tables.py"
+      ]
+    ],
+    [
+      "tab:counts",
+      "Cell counts by level are external execution records. Lean verifies its own complete covering.",
+      null,
+      [
+        "verification/direct.json",
+        "verification/grouped.json",
+        "scripts/check_records.py"
+      ]
+    ],
+    [
+      "tab:gram",
+      "The residue conditions select the four diagonal forms. Lean checks both count columns by lists without duplicates. Python checks all four rows independently.",
+      "Mordell.classified",
+      [
+        "Seven.unique_reduced",
+        "Mordell.tested",
+        "Seven.checked",
+        "scripts/PaperCounts.lean",
+        "scripts/check_gram.py"
+      ]
+    ]
+  ]
+}

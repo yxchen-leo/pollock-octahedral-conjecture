@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://citation-file-format.github.io/1.2.0/schema.json
 cff-version: 1.2.0
-message: Cite the manuscript for the mathematics. Cite this software version for the formal proofs and
-  computations. See NOTICE for license scope and attribution.
+message: These entries cite the archived v1.1.0 paper and software. To refer to the subsequent
+  formalization, identify the specific revision you used. See NOTICE for the license scope and attribution.
 title: A finite covering proof of Pollock's octahedral number conjecture (Lean proofs and replication
   materials)
 type: software
@@ -10,7 +10,7 @@ authors:
     given-names: Yanxi
 version: 1.1.0
 date-released: '2026-12-18'
-abstract: A computer-assisted proof of the seven-octahedral-number conjecture and the sharp positive cutoff
+abstract: Version 1.1.0 presents a computer-assisted proof of the seven-octahedral-number conjecture and the sharp positive cutoff
   251. Lean verifies the finite range through 1475643280855662681412611. The all-integer Lean statements
   assume regularity of 95 forms and the finite cover.
 keywords:

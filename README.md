@@ -1,28 +1,41 @@
 # A finite covering proof of Pollock's octahedral number conjecture
 
-**Chen Yanxi · Preprint v1.1.0 · 18 December 2026**
+**Chen Yanxi · Working revision after v1.1.0**
 
-[Read the paper](output/pdf/PollockOctahedral.pdf) · [Download the release](https://github.com/yxchen-leo/pollock-octahedral-conjecture/releases/tag/v1.1.0) · [Reproduce the calculation](docs/reproduction.md) · [Scope of the Lean proofs](docs/lean-bridge.md)
+[Paper](output/pdf/PollockOctahedral.pdf) · [Theorem map](docs/theorem-map.md) · [Lean proof](lean/Extension/Complete.lean) · [Replay](docs/lean-bridge.md) · [Numerical checks](docs/reproduction.md) · [Previous release](https://github.com/yxchen-leo/pollock-octahedral-conjecture/releases/tag/v1.1.0)
 
-Let $P(x)=x(2x^2+1)/3$ for $x\in\mathbb{Z}_{\geq 0}$. The manuscript gives a computer-assisted proof of the following statement, submitted here for independent scrutiny.
+Let $P(x)=x(2x^2+1)/3$ for nonnegative integers $x$. Repetition is allowed.
 
 > Every nonnegative integer is a sum of seven values of $P$. For every integer $n\geq251$ all seven indices can be chosen positive. Both bounds are sharp.
 
-Allowing the index zero gives the usual formulation with at most seven summands, recorded in [OEIS A282349](https://oeis.org/A282349). The number $17$ needs seven since its only possible positive terms are $1$ and $6$. Exactly [85 positive integers](verification/exceptions.json) lack a representation with seven positive terms. The largest is $250$.
+Removing or adding zeros gives the [equivalent formulation](lean/Extension/PaperSums.lean) with at most seven positive summands. Zero corresponds to the empty sum. The only positive terms at most 17 are 1 and 6, and 17 requires all seven terms. Exactly [85 positive integers](verification/exceptions.json) lack a representation by seven positive terms. The largest is 250.
 
-**Verification status.** The proof combines mathematical arguments, the classical regularity results of Jones and Pall, and two finite computations. The [new finite proof](docs/four-sum-bands.md) verifies both versions in Lean through $1475643280855662681412611$, beyond $2^{80}$. The full-range Lean theorems have two explicit premises, the regularity theorem and the covering lemma. This is a preprint with a partial formalization. Independent review is welcome.
+[OEIS A282349](https://oeis.org/A282349) counts ordered representations. Coefficient positivity and the seven-term assertion are equivalent. The same assertion appears in a comment on [A131280](https://oeis.org/A131280), whose sequence concerns exactly four positive summands.
 
-## Why the ranges meet
+## The formal proof
 
-| Part | Argument | Checkable evidence |
+**Full proof checked locally in Lean 4.33.1.** The [final theorems](lean/Extension/Complete.lean) prove the conjecture and both sharp bounds without regularity or coverage hypotheses. The [grid records](verification/grid-checks.tsv) cover all 15,104 tiles. The [additional check](verification/grid-fresh.tsv) replays all 118 batches from an empty environment. The [final log](verification/lean-final.log) gives the axiom reports and the 16 type comparisons. The [original v1.1.0 implications](lean/Solution.lean) remain unchanged.
+
+Start with `Octahedral.Complete.at_most_seven` for the original conjecture. The two declarations matching the paper are `Octahedral.Complete.manuscript_main` for Theorem 1.1 and `Octahedral.Complete.manuscript_cover` for Lemma 4.1. The [separate specifications](lean/Extension/CompleteSpec.lean) give the exact types of the 16 final results. The [mathematical comparison](scripts/PaperAlignment.lean) checks all 17 numbered statements, definitions and examples. An [independent statement](scripts/PolynomialStatement.lean) uses only Lean’s base library and the equation $3n=\sum_i(2x_i^3+x_i)$. Its [proof](scripts/PolynomialCheck.lean) checks both bounds and every exception.
+
+| Part | Argument | Lean sources |
 | --- | --- | --- |
-| Small integers | Shift the positive terms by one. Two algorithms verify the interval from $14169$ to $2^{38}-1$ of shifted five-sums. Two gap estimates extend it to seven-sums through $1475643280855662681412611$. | [Finite computations](verification/finite.json), [Section 2](paper/sections/02-finite.tex) and [the four-sum proof](lean/FourBands.lean) |
-| All $n\geq 2^{80}$ | One free term and three symmetric pairs reduce the problem to a ternary quadratic form. A covering of a bounded grid and local residue classes supplies its coefficients. | [Covering lemma](paper/sections/04-cover.tex), [construction](paper/sections/05-reduction.tex) and [two traversals](paper/sections/07-algorithm.tex) |
-| Local to global | The three prime tests must choose the same scaled regular form. A Boolean tensor records the compatible choices. The lift to arbitrary precision is proved in Lean. | [The 95 forms](verification/tables.json), [local tests](paper/sections/03-regular.tex) and [Lean transfer](lean/RegularTransfer.lean) |
+| Finite range | Five intervals of four-sums yield a shifted five-sum interval. Two further extensions reach $1475643280855662681412611$, beyond $2^{80}$. | [Four-sum proof](lean/FourBands.lean) · [Intervals and endpoints](lean/Extension/PaperFinite.lean) |
+| Regularity | The local tests use a common scaled regular form at 2, 3 and 5. The proof covers all 102 entries of Table I of Jones and Pall, of which 95 enter the cover. | [All 102 forms](docs/regularity.md) · [Regularity](lean/Extension/JonesPallProof.lean) · [Table I](lean/Extension/JonesPallTable.lean) · [Local criterion](lean/Extension/PaperInputs.lean) |
+| Finite cover | Integer corner bounds and congruences select three centres and a free term. A kernel computation checks 15,104 tiles, all 44 derivative residues and 50 states at five. | [Checker](lean/Extension/GridEngine.lean) · [Soundness](lean/Extension/GridSound.lean) · [Vector statement](lean/Extension/PaperCover.lean) |
+| Large range | Three symmetric pairs convert the ternary representation to positive indices for every $n\geq2^{80}$. The ranges overlap. | [Construction](lean/OctahedralLarge.lean) · [Final statements](lean/Extension/Complete.lean) |
 
-Both traversals start with 724,992 cell and residue-class pairs. They leave the same 2,029 cases for refinement. All 4,576 lifts of those cases are accounted for, with zero outstanding. The implementations share the geometric tests and table data. The [reproduction guide](docs/reproduction.md) distinguishes the independent computations from the shared components.
+With the [pinned dependencies prepared](docs/lean-bridge.md), run the full verifier from the repository root.
 
-**Additional verification after v1.1.0.** A [third implementation](docs/independent-cover.md) regenerates the allowed substitutions and all local tables from the 95 triples in the Lean statement. It uses new integer geometry routines and a different polynomial at the odd primes. It completed 2,936,672 box tests with zero cases left. The [strip logs](verification/independent/strips.txt) give the area for each of the 44 derivative classes. This is a further external computation in the same project. The paper and Lean theorems at v1.1.0 are unchanged.
+```sh
+python -B lean/Extension/check.py --full --jobs 4
+```
+
+The full verification is a long computation. To repeat the extra fresh replays as well, add `--grid-report local-grid.tsv --fresh-batches local-fresh.tsv` with two new paths. For a small sample, `python -B lean/Extension/check.py --piece 263` verifies eight tiles without Mathlib. Omitting `--full` checks the general arguments, the finite range and the statement comparisons for the paper, leaving the grid data and the final instantiation to the full run. See the [module guide](lean/Extension/README.md) for the dependency structure and [verification records](verification/README.md) for the evidence.
+
+## Additional numerical checks
+
+The [direct and grouped C traversals](paper/sections/07-algorithm.tex) both start with 724,992 cell and residue-class pairs. They leave 2,029 cases for refinement and account for all 4,576 lifts. They share the geometric tests and table data. A [third implementation](docs/independent-cover.md) regenerates the substitutions and tables from the 95 forms. It completed 2,936,672 box tests with zero cases left. None of these numerical logs is a premise of the Lean checker.
 
 ## Check one example first
 
@@ -36,14 +49,17 @@ The following commands require only Python 3.10 or newer. Run them from the repo
 
 ```sh
 python -B scripts/check_interfaces.py
+python -B scripts/check_paper_map.py
+python -B scripts/check_gram.py
+python -B scripts/check_regularity.py
 python -B scripts/check_witness.py verification/threshold.json
 python -B scripts/witness.py --n 1208925819614629174706177 --out example.json
 python -B scripts/check_witness.py example.json
 ```
 
-The last two commands treat $2^{80}+1$. The search produces the three centres, a regular ternary target and 50 modular witnesses. The separate checker verifies these data by substitution. The existence of integral ternary coordinates then uses the classical regularity theorem. At $2^{80}$ the manuscript also gives the integral coordinates explicitly.
+The last two commands treat $2^{80}+1$. The search produces the three centres, a regular ternary target and 50 modular witnesses. The separate checker verifies these data by substitution. The existence of integral ternary coordinates then uses the [regularity theorem](lean/Extension/JonesPallProof.lean). At $2^{80}$ the manuscript also gives the integral coordinates explicitly.
 
-## Reproduce the proof
+## Recompute the numerical records
 
 To check the five intervals of four-sums and the entire finite range with Python alone, run `python -B scripts/check_bands.py`. For a quick record audit, run `python -B scripts/check_records.py`. To recompute both ranges with GCC or Clang supporting signed 128-bit integers, use the following command. Choose a new output directory.
 
@@ -51,13 +67,13 @@ To check the five intervals of four-sums and the entire finite range with Python
 python -B scripts/verify_all.py --jobs 4 --out results
 ```
 
-The full cover takes substantially longer than checking the records. The [automated checks](.github/workflows/verify.yml) cover hashes, the numerical records, the example tests, the C and Python finite checks, the local tables and the TeX archive. Full cover recomputation and the Lean replay have separate instructions.
+The full cover takes substantially longer than checking the records. The [automated checks](.github/workflows/verify.yml) cover hashes, the statement index, recorded replays, Gram matrices, numerical records, example tests, finite sums, local tables and the TeX archive. Full cover recomputation and the Lean replay have separate instructions.
 
 ## Read and audit
 
-- [Proof inputs and known limitations](docs/lean-bridge.md) describe the two hypotheses and the unconditional results. [Solution.lean](lean/Solution.lean) gives the exact statements.
+- [Section 9](paper/sections/09-kernel.tex) explains the formal argument. The [proof audit](docs/proof-audit.md) and [Lean guide](docs/lean-bridge.md) describe the assumptions and scope of each check.
 - [Computations](computations/README.md) maps the algorithms to the files. [Verification records](verification/README.md) explains the saved logs and how to check them.
-- [Prior work](docs/prior-art.md) and [contributions](docs/contributions.md) identify previous arguments, the platform reductions and assistance by OpenAI Codex (`gpt-6.3-astra`).
-- [TeX manuscript](paper/main.tex), [citation metadata](CITATION.cff), [BibTeX](citation.bib) and [version history](HISTORY.md) support citation and further review.
+- [Prior work](docs/prior-art.md) and [contributions](docs/contributions.md) identify previous arguments, the platform reductions and source reuse and assistance by OpenAI Codex.
+- [TeX manuscript](paper/main.tex), [citation metadata](CITATION.cff), [BibTeX](citation.bib) and [version history](HISTORY.md) support citation and further review. The tagged citations refer to the released version.
 
 The original software is licensed under [Apache-2.0](LICENSE). The paper, its TeX sources and PDF are © 2026 Chen Yanxi. All rights reserved. See [NOTICE](NOTICE) for scope and credits.

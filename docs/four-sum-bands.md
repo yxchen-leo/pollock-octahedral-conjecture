@@ -47,4 +47,4 @@ python -B scripts/check_bands.py
 
 The script recomputes the masks as ordinary Python integers. It checks the five intervals, the transitions and the final upper endpoint. For the initial five-sum interval it uses only indices $1,\ldots,11$ as the fifth term, applied to the computed four-sums through 8,111,856. For a separate copy of the result, choose a new filename with `--write`. The record stores the SHA-256 of each mask in little-endian order, padded to the indicated bit limit rounded up to a whole byte. No mask file is needed.
 
-The final two extensions use $a=370727$ and $130323942$. They reach $33968660390076092$ and $1475643280855662681412611$, respectively. The exact positive lower endpoint $251$ is supplied by the small seven-sum check. The remaining inputs to the all-integer Lean result are described in the [Lean guide](lean-bridge.md).
+The final two extensions use $a=370727$ and $130323942$. They reach $33968660390076092$ and $1475643280855662681412611$, respectively. The exact positive lower endpoint $251$ is supplied by the small seven-sum check. The [Lean guide](lean-bridge.md) explains how the finite and large ranges are combined.

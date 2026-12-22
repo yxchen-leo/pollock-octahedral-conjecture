@@ -5,10 +5,13 @@ The octahedral numbers are the values
  P(x)=\frac{2x^3+x}{3},\qquad x=0,1,2,\ldots.
 \]
 They begin $0,1,6,19,44,85,146,231,344$. In his work on extensions
-of the polygonal number theorem, Pollock \cite{Pollock} conjectured
+of the polygonal number theorem, Pollock \cite[p.~923]{Pollock} conjectured
 that seven summands suffice. The coefficient of $z^n$ in
 $(\sum_{x\ge0}z^{P(x)})^7$ counts ordered representations. The
-conjecture in this form appears in OEIS A282349 \cite{OEIS}.
+positivity conjecture for these coefficients appears in OEIS
+A282349 \cite{OEIS}. The seven-term assertion is also recorded
+in a comment on A131280 \cite{OEIS4}. The latter sequence itself
+concerns exactly four positive summands.
 
 \begin{thm}\label{thm:main}
 Every $n\in\NN$ has a representation
@@ -20,7 +23,10 @@ The bound seven on the number of summands and the threshold $251$
 for seven positive summands are both best possible.
 \end{thm}
 
-Indeed, the only positive values at most $17$ are $1$ and $6$,
+Deleting zero terms in \eqref{eq:target} gives at most seven
+positive summands, with the empty sum for $n=0$. Conversely one
+can pad any shorter representation with zeros.
+The only positive values at most $17$ are $1$ and $6$,
 and $17=6+6+1+1+1+1+1$ needs all seven terms. The obstruction at
 $250$ will follow from a small finite calculation in
 Section~\ref{sec:finite}.
@@ -45,6 +51,9 @@ A bound for sufficiently large $n$ with an ineffective constant
 would leave the main question unanswered.
 
 \subsection*{The covering argument}
+We use the same polynomial $P$ on $\Z$ for algebraic identities.
+It is integer-valued since $x^3\equiv x\bmod3$. The summand
+indices in Theorem~\ref{thm:main} remain nonnegative.
 For $c,X\in\Z$ one has
 \begin{equation}\label{eq:pair}
  P(c+X)+P(c-X)=2P(c)+4cX^2.
@@ -76,5 +85,6 @@ Section~\ref{sec:local} gives the local criterion. We state the finite
 covering lemma in Section~\ref{sec:cover} and apply it in
 Section~\ref{sec:reduction}. Sections~\ref{sec:params}
 and~\ref{sec:check} prove the covering lemma, including the
-computational part. The last section describes replication and
-the exact boundary of the Lean proofs.
+computational part. Section~\ref{sec:audit} describes replication
+and the finite argument in Lean. Section~\ref{sec:kernel} explains
+the formal proofs of regularity and the separate grid check.

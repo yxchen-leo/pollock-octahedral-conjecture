@@ -1,0 +1,379 @@
+SOURCE INVENTORY 105 core modules and 16 final results
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+PINNED 9 Git revisions including Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+COMPILE OctahedralBase
+COMPILE OctahedralFinite
+COMPILE OctahedralLarge
+COMPILE Pollock
+COMPILE PrecisionLift
+COMPILE RegularTransfer
+COMPILE OctahedralSharp
+COMPILE FiveTransfer
+COMPILE FourBands
+COMPILE Solution
+COMPILE Audit
+AXIOMS Octahedral.oct_step propext
+AXIOMS Octahedral.oct_scale propext
+AXIOMS Octahedral.oct_pair propext
+AXIOMS Octahedral.pos_cons Classical.choice Quot.sound propext
+AXIOMS Octahedral.pos_pairs Classical.choice Quot.sound propext
+AXIOMS Octahedral.force_coord propext
+AXIOMS Octahedral.from_form Classical.choice Quot.sound propext
+AXIOMS Octahedral.pos_gap250_check propext
+AXIOMS Octahedral.pos_early_check propext
+AXIOMS Octahedral.zeros_check propext
+AXIOMS Octahedral.advance_spec Quot.sound propext
+AXIOMS Octahedral.mask_spec Classical.choice Quot.sound propext
+AXIOMS Octahedral.run_bits Classical.choice Quot.sound propext
+AXIOMS Octahedral.small_pos Classical.choice Quot.sound propext
+AXIOMS Octahedral.small_zero Classical.choice Quot.sound propext
+AXIOMS Octahedral.mono_oct Quot.sound propext
+AXIOMS Octahedral.sharp Classical.choice Quot.sound propext
+AXIOMS Octahedral.extend_positive Classical.choice Quot.sound propext
+AXIOMS Octahedral.finite_positive Classical.choice Quot.sound propext
+AXIOMS Octahedral.positive_bits propext
+AXIOMS Octahedral.checked_five Classical.choice Quot.sound propext
+AXIOMS Octahedral.checked_positive Classical.choice Quot.sound propext
+AXIOMS Octahedral.checked_pollock Classical.choice Quot.sound propext
+AXIOMS Octahedral.shift_lift Classical.choice Quot.sound propext
+AXIOMS Octahedral.choose_scale Classical.choice Quot.sound propext
+AXIOMS Octahedral.choose_cut Classical.choice Quot.sound propext
+AXIOMS Octahedral.normalized Classical.choice Quot.sound propext
+AXIOMS Octahedral.cube_dif propext
+AXIOMS Octahedral.cube_box Classical.choice Quot.sound propext
+AXIOMS Octahedral.scaled_centres propext
+AXIOMS Octahedral.size_box Classical.choice Quot.sound propext
+AXIOMS Octahedral.lift_chart propext
+AXIOMS Octahedral.quotient_from_residue propext
+AXIOMS Octahedral.transfer Classical.choice Quot.sound propext
+AXIOMS Octahedral.pow_unit Classical.choice Quot.sound propext
+AXIOMS Octahedral.large_pos Classical.choice Quot.sound propext
+AXIOMS Octahedral.all_positive Classical.choice Quot.sound propext
+AXIOMS Octahedral.all_nonnegative Classical.choice Quot.sound propext
+AXIOMS Octahedral.adjust Classical.choice Quot.sound propext
+AXIOMS Octahedral.step_square Classical.choice Quot.sound propext
+AXIOMS Octahedral.square_lift Classical.choice Quot.sound propext
+AXIOMS Octahedral.scale_mod propext
+AXIOMS Octahedral.unit_lift Classical.choice Quot.sound propext
+AXIOMS Octahedral.all_precision Classical.choice Quot.sound propext
+AXIOMS Octahedral.good_prime Classical.choice Quot.sound propext
+AXIOMS Octahedral.crt_form Classical.choice Quot.sound propext
+AXIOMS Octahedral.all_moduli Classical.choice Quot.sound propext
+AXIOMS Octahedral.scale_regular propext
+AXIOMS Octahedral.listed_factors Quot.sound propext
+AXIOMS Octahedral.finite_lifts Classical.choice Quot.sound propext
+AXIOMS Octahedral.away_from_thirty Classical.choice Quot.sound propext
+AXIOMS Octahedral.regular_input Classical.choice Quot.sound propext
+AXIOMS Octahedral.at_threshold propext
+AXIOMS Octahedral.six_fail Classical.choice Quot.sound propext
+AXIOMS Octahedral.small_positive_iff Classical.choice Quot.sound propext
+AXIOMS Octahedral.exception_count Classical.choice Quot.sound propext
+AXIOMS Octahedral.exception_iff Classical.choice Quot.sound propext
+AXIOMS Octahedral.shifted_sum Classical.choice Quot.sound propext
+AXIOMS Octahedral.shift_iff Classical.choice Quot.sound propext
+AXIOMS Octahedral.shifted_cutoff Quot.sound propext
+AXIOMS Octahedral.shifted_bit_iff Classical.choice Quot.sound propext
+AXIOMS Octahedral.shift_five_iff Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.empty Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.seed Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.addShifts_ok Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.sound_calc Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.band Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.band1 Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.five1 Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.band2 Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.five2 Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.band3 Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.five3 Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.band4 Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.five4 Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.band5 Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.five5 Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.all_five Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.shifted_five Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.nonnegative_five Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.finite_positive_closed Classical.choice Quot.sound propext
+AXIOMS Octahedral.Bands.finite_closed Classical.choice Quot.sound propext
+AXIOMS Octahedral.pollock_positive Classical.choice Quot.sound propext
+AXIOMS Octahedral.pollock Classical.choice Quot.sound propext
+AXIOMS Octahedral.a131280 Classical.choice Quot.sound propext
+AXIOMS Octahedral.positive_exceptions Classical.choice Quot.sound propext
+AXIOMS Octahedral.shifted_five Classical.choice Quot.sound propext
+AXIOMS Octahedral.nonnegative_five Classical.choice Quot.sound propext
+AXIOMS Octahedral.finite_checked Classical.choice Quot.sound propext
+AXIOMS Octahedral.obstructions Classical.choice Quot.sound propext
+AXIOMS Octahedral.exact_small_exceptions Classical.choice Quot.sound propext
+COMPILE Challenge
+COMPILE ThreeSquaresLib/Minkowski
+COMPILE ThreeSquaresLib/Unimodular
+COMPILE ThreeSquaresLib/Construct
+COMPILE ThreeSquaresLib/Arith
+COMPILE ThreeSquaresLib/Main
+COMPILE LatticeTransfer
+COMPILE ThreeRegular
+COMPILE RegularTable
+COMPILE CoverLocal
+COMPILE CubicFilter
+COMPILE CoverBands
+COMPILE LocalProfiles
+COMPILE LocalMasks
+COMPILE LocalEntry
+COMPILE GridCRT
+COMPILE GridPoint
+COMPILE DirectParams
+COMPILE GridData
+COMPILE GridEngine
+COMPILE GridBits
+COMPILE LocalTable
+COMPILE GridCatalog
+COMPILE GridDecode
+COMPILE GridTwo
+COMPILE DirectOdd
+COMPILE DirectFilter
+COMPILE DirectDigit
+COMPILE DirectIntegral
+COMPILE CoverPeriod
+COMPILE OctahedralSeries
+COMPILE SmallTable
+COMPILE ReducedResults
+COMPILE PaperFinite
+COMPILE DirectRational
+COMPILE GridRoots
+COMPILE GridIdentity
+COMPILE GridNormalize
+COMPILE GridArm
+COMPILE GridFiveCheck
+COMPILE GridFive
+COMPILE GridBox
+COMPILE GridPaper
+COMPILE GridJoin
+COMPILE DirectTensor
+COMPILE DirectTrial
+COMPILE DirectTraversal
+COMPILE GridAddress
+COMPILE GridBranch
+COMPILE GridCoefficients
+COMPILE GridFrame
+COMPILE GridRoll
+COMPILE GridDerivative
+COMPILE GridLanes
+COMPILE GridPacked
+COMPILE GridAssess
+COMPILE GridStates
+COMPILE GridExhaust
+COMPILE GridSound
+COMPILE AuxiliaryPrime
+COMPILE SplitTransfer
+COMPILE BinaryDescent
+COMPILE GramMoves
+COMPILE GramReduce
+COMPILE GramBound
+COMPILE GramMarkers
+COMPILE GramClassify
+COMPILE SmallLocal
+COMPILE SmallScale
+COMPILE SmallMatrix
+COMPILE SmallMarkers
+COMPILE SmallPrime
+COMPILE SmallCandidates
+COMPILE SmallFactors
+COMPILE SplitRows
+COMPILE Form436
+COMPILE QuaternionOrder
+COMPILE QuaternionShort
+COMPILE QuaternionDivisor
+COMPILE HamiltonDivisor
+COMPILE EisensteinDivisor
+COMPILE IntegralRotations
+COMPILE RotationParity
+COMPILE FormsEight
+COMPILE FormsThree
+COMPILE ThreeBases
+COMPILE JonesPallProof
+COMPILE SevenGram
+COMPILE SevenMatrix
+COMPILE SevenMarkers
+COMPILE SevenRows
+COMPILE SevenRegular
+COMPILE JonesPallTable
+COMPILE PadicBridge
+COMPILE PaperRegular
+COMPILE PaperCover
+COMPILE PaperScale
+COMPILE PaperRound
+COMPILE PaperGeometry
+COMPILE PaperInputs
+COMPILE PaperMix
+COMPILE SeriesCount
+COMPILE PaperSums
+COMPILE PaperLocal
+COMPILE PaperTraversal
+COMPILE ExtensionAudit
+EXTENSION AXIOM CHECKS 619
+COMPILE CompleteSpec
+MATCH Octahedral.pollock_positive
+MATCH Octahedral.pollock
+MATCH Octahedral.a131280
+MATCH Octahedral.positive_exceptions
+MATCH Octahedral.shifted_five
+MATCH Octahedral.nonnegative_five
+MATCH Octahedral.finite_checked
+MATCH Octahedral.obstructions
+MATCH Octahedral.exact_small_exceptions
+REPLAY leanchecker -v --fresh ExtensionAudit
+PASS core proof replay up to the tile obligation
+COMPILE PaperAlignment
+EXTENSION AXIOM CHECKS 17
+'Octahedral.PaperAlignment.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Octahedral.PaperAlignment.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Octahedral.PaperAlignment.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Octahedral.PaperAlignment.small_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Octahedral.PaperAlignment.jones_pall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Octahedral.PaperAlignment.all_lifts' depends on axioms: [propext]
+'Octahedral.PaperAlignment.unit_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Octahedral.PaperAlignment.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Octahedral.PaperAlignment.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Octahedral.PaperAlignment.local_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Octahedral.PaperAlignment.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Octahedral.PaperAlignment.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Octahedral.PaperAlignment.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Octahedral.PaperAlignment.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Octahedral.PaperAlignment.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Octahedral.PaperAlignment.divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Octahedral.PaperAlignment.arm' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PaperAlignment
+PASS paper alignment 17
+WALK ExtensionAudit,PaperAlignment
+MODULE OctahedralBase 17 16
+MODULE OctahedralFinite 63 50
+MODULE OctahedralLarge 39 37
+MODULE Pollock 5 5
+MODULE OctahedralSharp 13 12
+MODULE PrecisionLift 22 20
+MODULE RegularTransfer 16 13
+MODULE FiveTransfer 19 17
+MODULE FourBands 126 80
+MODULE Solution 9 9
+MODULE Audit 0 0
+MODULE LocalProfiles 8 7
+MODULE LatticeTransfer 55 23
+MODULE LocalMasks 65 37
+MODULE ThreeSquaresLib.Minkowski 16 14
+MODULE ThreeSquaresLib.Unimodular 17 15
+MODULE ThreeSquaresLib.Construct 1 1
+MODULE ThreeSquaresLib.Arith 34 34
+MODULE ThreeSquaresLib.Main 11 11
+MODULE ThreeRegular 3 3
+MODULE RegularTable 184 181
+MODULE CoverLocal 20 15
+MODULE CoverBands 43 39
+MODULE LocalEntry 49 11
+MODULE GridCRT 4 4
+MODULE GridPoint 9 3
+MODULE DirectParams 20 12
+MODULE GridData 2 0
+MODULE GridEngine 135 9
+MODULE LocalTable 195 115
+MODULE GridCatalog 24 14
+MODULE GridBits 10 10
+MODULE GridDecode 44 29
+MODULE GridTwo 3 3
+MODULE DirectOdd 6 3
+MODULE CubicFilter 13 11
+MODULE DirectFilter 5 4
+MODULE DirectDigit 6 4
+MODULE DirectIntegral 8 8
+MODULE SmallTable 54 33
+MODULE CoverPeriod 9 7
+MODULE OctahedralSeries 14 12
+MODULE ReducedResults 12 12
+MODULE PaperFinite 34 31
+MODULE DirectRational 10 6
+MODULE PadicBridge 5 4
+MODULE SplitTransfer 59 25
+MODULE BinaryDescent 18 18
+MODULE GramMoves 86 32
+MODULE GramReduce 25 19
+MODULE GramBound 17 17
+MODULE GramMarkers 24 13
+MODULE GramClassify 31 25
+MODULE SmallLocal 19 12
+MODULE SmallScale 19 18
+MODULE SmallMatrix 9 8
+MODULE SevenGram 25 20
+MODULE SmallMarkers 17 13
+MODULE AuxiliaryPrime 29 29
+MODULE SmallPrime 8 7
+MODULE SevenMatrix 9 8
+MODULE SevenMarkers 11 9
+MODULE SmallCandidates 60 37
+MODULE SmallFactors 16 15
+MODULE SevenRows 55 30
+MODULE SevenRegular 23 21
+MODULE QuaternionOrder 46 22
+MODULE QuaternionShort 9 9
+MODULE QuaternionDivisor 12 12
+MODULE HamiltonDivisor 23 15
+MODULE EisensteinDivisor 23 21
+MODULE IntegralRotations 26 20
+MODULE RotationParity 35 35
+MODULE SplitRows 39 26
+MODULE FormsEight 30 30
+MODULE FormsThree 42 42
+MODULE Form436 14 14
+MODULE ThreeBases 29 25
+MODULE JonesPallProof 44 43
+MODULE JonesPallTable 20 18
+MODULE GridBox 31 23
+MODULE GridPaper 7 6
+MODULE PaperRegular 9 6
+MODULE GridRoll 19 17
+MODULE GridDerivative 18 14
+MODULE GridLanes 69 49
+MODULE GridPacked 13 9
+MODULE GridRoots 27 19
+MODULE GridIdentity 4 4
+MODULE GridNormalize 3 3
+MODULE GridArm 16 10
+MODULE GridCoefficients 7 5
+MODULE GridBranch 17 11
+MODULE GridFrame 8 8
+MODULE GridFiveCheck 49 15
+MODULE GridFive 20 13
+MODULE GridJoin 7 7
+MODULE GridAssess 8 7
+MODULE GridStates 13 11
+MODULE GridAddress 16 10
+MODULE GridExhaust 9 9
+MODULE GridSound 15 15
+MODULE DirectTensor 5 3
+MODULE DirectTrial 102 38
+MODULE DirectTraversal 16 4
+MODULE PaperCover 16 14
+MODULE PaperScale 16 14
+MODULE PaperRound 21 20
+MODULE PaperGeometry 8 6
+MODULE PaperInputs 5 3
+MODULE PaperMix 5 5
+MODULE SeriesCount 11 7
+MODULE PaperSums 15 11
+MODULE PaperLocal 34 32
+MODULE PaperTraversal 59 33
+MODULE ExtensionAudit 0 0
+MODULE CompleteSpec 16 0
+MODULE PaperAlignment 60 41
+USED propext
+USED Classical.choice
+USED Quot.sound
+CLOSURE 3183 76936
+WALK Challenge
+MODULE Challenge 9 0
+USED propext
+USED Classical.choice
+USED Quot.sound
+CLOSURE 9 2947
+PASS core dependencies
+replaying Challenge
+replaying CompleteSpec
+PASS specification replays
+Grid certificate and final conclusions require --full.

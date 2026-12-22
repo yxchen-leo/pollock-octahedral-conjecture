@@ -1,5 +1,11 @@
 # Version history
 
+## Working revision after v1.1.0
+
+- The [new formalization](lean/Extension/README.md) proves all 14 remaining regularity cases, the 95 entries used by the proof and all 102 entries of Jones and Pall's Table I. The separate covering checker uses three lifted roots. Its proofs cover all 15,104 tiles, discharging the last premise. All 16 final theorem types match their separate specifications.
+- [Section 9](paper/sections/09-kernel.tex) describes the new mathematics. The [theorem map](docs/theorem-map.md) links every numbered statement, definition and example to Lean. The full verification command builds and checks the generated grid before the final conclusions.
+- The earlier proof files, historical release and platform submissions are unchanged. The [citation files](CITATION.cff) identify the released snapshot.
+
 ## Additional covering check · 18 December 2026
 
 [Independent implementation and argument](docs/independent-cover.md) for the same finite lemma, with the [complete strip logs](verification/independent/strips.txt). The manuscript, its tagged release, the first two traversals and the Lean sources are unchanged. The additional check does not remove either Lean hypothesis.

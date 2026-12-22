@@ -2,9 +2,11 @@
 version: v0.4
 project:
   name: A finite covering proof of Pollock's octahedral number conjecture
-  description: A computer-assisted proof of the seven-octahedral-number conjecture and the sharp positive
-    cutoff 251. Lean verifies the finite range through 1475643280855662681412611. The all-integer Lean
-    statements assume regularity of 95 forms and the finite cover.
+  description: >
+    Every natural number is a sum of at most seven positive octahedral numbers,
+    allowing an empty sum for zero. Exactly seven positive terms suffice from 251
+    onwards. Both bounds are optimal. The proof in Lean includes the full finite
+    cover and the regularity of all 102 ternary forms in Table I of Jones and Pall.
   authors:
     - Chen Yanxi
   license: Apache-2.0
@@ -17,8 +19,19 @@ sources:
     id: output/pdf/PollockOctahedral.pdf
     type: paper
     relationship: formalizes
-    location: Sections 1 through 5 and 8. See docs/lean-bridge.md for premises and exact scope.
-    note: The manuscript is excluded from the software license.
+    location: Sections 1 through 9, indexed in docs/theorem-map.md.
+    note: The manuscript is excluded from the software license. See NOTICE.
+related_formalizations:
+  - id: https://github.com/jtraverso/three-squares-gauss-legendre/tree/783ec66b0db2ff2acf75cc2cd22a9e69737411b5
+    relationship: builds-on
+    note: >
+      Juan Pablo Traverso Gianini's formalization of the three-square theorem,
+      supplied under the Apache License 2.0 in lean/Extension/ThreeSquaresLib.
+  - id: https://github.com/yxchen-leo/pollock-octahedral-conjecture/tree/v1.1.0
+    relationship: builds-on
+    note: >
+      The original modules, including the implications with explicit JonesPall
+      and H3 premises in Solution, have been retained.
 classification:
   arxiv:
     - math.NT
@@ -34,12 +47,20 @@ automation:
       models:
         - gpt-6.3-astra
       tool_setup: Lean 4.33.1, Mathlib, leanchecker, Python, C11, Clang and Tectonic.
-  notes: AI assistance in mathematical development, implementation, formalization, checks and preparation of
-    the manuscript. See docs/contributions.md.
+      prompting_notes: Archived version v1.1.0.
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4.33.1, Mathlib, leanchecker, C, Python and Tectonic.
+      prompting_notes: >
+        Subsequent work on regularity, coverage, theorem statements, verification
+        and manuscript revision. No model identifier is attributed to this phase.
+  notes: AI assistance in mathematical development and writing is described in docs/contributions.md.
 status:
-  scope: Nine exported statements and 82 supporting theorems. Four all-integer implications have two explicit
-    premises. Lean verifies both five-sum statements and the finite range through 1475643280855662681412611
-    unconditionally. Challenge defines propositions only.
+  scope: >
+    Sixteen final declarations in Octahedral.Complete. The proof discharges the
+    original two inputs. It covers the nonnegative integers, the positive threshold,
+    the 85 positive exceptions, the two optimal bounds and the OEIS formulations.
+    The proof of the finite cover is generated from the sources under lean/Extension/grid.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -47,119 +68,179 @@ status:
     - Quot.sound
     - Classical.choice
   main_results:
-    - declaration: Octahedral.pollock_positive
-      file: lean/Solution.lean
+    - declaration: Octahedral.Complete.regularity
+      file: lean/Extension/Complete.lean
       sorry_count: 0
-      axioms:
-        - Classical.choice
-        - Quot.sound
-        - propext
-    - declaration: Octahedral.pollock
-      file: lean/Solution.lean
+      axioms: ["Classical.choice", "Quot.sound", "propext"]
+    - declaration: Octahedral.Complete.local_global
+      file: lean/Extension/Complete.lean
       sorry_count: 0
-      axioms:
-        - Classical.choice
-        - Quot.sound
-        - propext
-    - declaration: Octahedral.a131280
-      file: lean/Solution.lean
+      axioms: ["Classical.choice", "Quot.sound", "propext"]
+    - declaration: Octahedral.Complete.finite_cover
+      file: lean/Extension/Complete.lean
       sorry_count: 0
-      axioms:
-        - Classical.choice
-        - Quot.sound
-        - propext
-    - declaration: Octahedral.positive_exceptions
-      file: lean/Solution.lean
+      axioms: ["Classical.choice", "Quot.sound", "propext"]
+    - declaration: Octahedral.Complete.manuscript_cover
+      file: lean/Extension/Complete.lean
       sorry_count: 0
-      axioms:
-        - Classical.choice
-        - Quot.sound
-        - propext
-    - declaration: Octahedral.shifted_five
-      file: lean/Solution.lean
+      axioms: ["Classical.choice", "Quot.sound", "propext"]
+    - declaration: Octahedral.Complete.cover
+      file: lean/Extension/Complete.lean
       sorry_count: 0
-      axioms:
-        - Classical.choice
-        - Quot.sound
-        - propext
-    - declaration: Octahedral.nonnegative_five
-      file: lean/Solution.lean
+      axioms: ["Classical.choice", "Quot.sound", "propext"]
+    - declaration: Octahedral.Complete.large
+      file: lean/Extension/Complete.lean
       sorry_count: 0
-      axioms:
-        - Classical.choice
-        - Quot.sound
-        - propext
-    - declaration: Octahedral.finite_checked
-      file: lean/Solution.lean
+      axioms: ["Classical.choice", "Quot.sound", "propext"]
+    - declaration: Octahedral.Complete.pollock_positive
+      file: lean/Extension/Complete.lean
       sorry_count: 0
-      axioms:
-        - Classical.choice
-        - Quot.sound
-        - propext
-    - declaration: Octahedral.obstructions
-      file: lean/Solution.lean
+      axioms: ["Classical.choice", "Quot.sound", "propext"]
+    - declaration: Octahedral.Complete.pollock
+      file: lean/Extension/Complete.lean
       sorry_count: 0
-      axioms:
-        - Classical.choice
-        - Quot.sound
-        - propext
-    - declaration: Octahedral.exact_small_exceptions
-      file: lean/Solution.lean
+      axioms: ["Classical.choice", "Quot.sound", "propext"]
+    - declaration: Octahedral.Complete.at_most_seven
+      file: lean/Extension/Complete.lean
       sorry_count: 0
-      axioms:
-        - Classical.choice
-        - Quot.sound
-        - propext
+      axioms: ["Classical.choice", "Quot.sound", "propext"]
+    - declaration: Octahedral.Complete.a282349
+      file: lean/Extension/Complete.lean
+      sorry_count: 0
+      axioms: ["Classical.choice", "Quot.sound", "propext"]
+    - declaration: Octahedral.Complete.a131280
+      file: lean/Extension/Complete.lean
+      sorry_count: 0
+      axioms: ["Classical.choice", "Quot.sound", "propext"]
+    - declaration: Octahedral.Complete.positive_exceptions
+      file: lean/Extension/Complete.lean
+      sorry_count: 0
+      axioms: ["Classical.choice", "Quot.sound", "propext"]
+    - declaration: Octahedral.Complete.optimal_count
+      file: lean/Extension/Complete.lean
+      sorry_count: 0
+      axioms: ["Classical.choice", "Quot.sound", "propext"]
+    - declaration: Octahedral.Complete.optimal_at_most
+      file: lean/Extension/Complete.lean
+      sorry_count: 0
+      axioms: ["Classical.choice", "Quot.sound", "propext"]
+    - declaration: Octahedral.Complete.optimal_threshold
+      file: lean/Extension/Complete.lean
+      sorry_count: 0
+      axioms: ["Classical.choice", "Quot.sound", "propext"]
+    - declaration: Octahedral.Complete.manuscript_main
+      file: lean/Extension/Complete.lean
+      sorry_count: 0
+      axioms: ["Classical.choice", "Quot.sound", "propext"]
 fidelity:
-  divergences: Partial formalization. H3 uses an external computation and JonesPall is a classical input. The
-    all-integer results in Lean have these two premises. See docs/lean-bridge.md.
+  divergences: >
+    The paper gives two numerical traversals and a separate proof by reduction
+    in Lean. Lean verifies the mathematical implication behind the direct
+    traversal and uses the three-root computation in Section 9 for full coverage.
+    Runtime statistics, archived logs and the implementations of the external
+    programs are outside the theorem. See docs/proof-audit.md.
 review:
   status: agent-reviewed
-  notes: The checks include the four-sum bands, two other finite algorithms, two cover traversals, type
-    comparisons, axiom checks and fresh replay. This is a preprint for independent review. No priority claim
-    is made.
+  notes: >
+    Local compiler, kernel replay, type comparisons, dependency walks, independent
+    arithmetic checks and a comparison of all numbered statements, definitions
+    and examples. The manuscript awaits independent peer review.
 alignment:
-  challenge: lean/Challenge.lean
-  solution: lean/Solution.lean
-  comparator: lean/comparator.json
+  challenge: lean/Extension/CompleteSpec.lean
+  solution: lean/Extension/Complete.lean
+  type_check: lean/Extension/grid/Compare.lean
+  source_check: scripts/PaperAlignment.lean
+  guide: docs/lean-bridge.md
+  index: verification/paper-map.json
   statements:
-    - source: Theorem 1.1, positive indices given JonesPall and H3
-      lean: Octahedral.pollock_positive
-      module: lean/Solution.lean
+    - source: Theorem 1.1
+      label: thm:main
+      lean: Octahedral.Complete.manuscript_main
+      module: lean/Extension/Complete.lean
       status: proved
-    - source: Theorem 1.1, nonnegative indices given JonesPall and H3
-      lean: Octahedral.pollock
-      module: lean/Solution.lean
+    - source: Lemma 2.1
+      label: lem:extend
+      lean: Octahedral.Paper.extend
+      module: lean/Extension/PaperFinite.lean
       status: proved
-    - source: Theorem 1.1, reversed equality with expanded polynomial given the same two inputs
-      lean: Octahedral.a131280
-      module: lean/Solution.lean
+    - source: Lemma 2.2
+      label: lem:small
+      lean: Octahedral.Paper.small
+      module: lean/Extension/PaperFinite.lean
       status: proved
-    - source: Proposition 2.3 and Theorem 1.1, full exception set given the same two inputs
-      lean: Octahedral.positive_exceptions
-      module: lean/Solution.lean
+    - source: Proposition 2.3
+      label: prop:small
+      lean: Octahedral.Paper.small_range
+      module: lean/Extension/PaperFinite.lean
       status: proved
-    - source: Lemma 2.2 and Section 8.3, shifted five-sum interval without assumptions
-      lean: Octahedral.shifted_five
-      module: lean/Solution.lean
+    - source: Theorem 3.1
+      label: thm:JP
+      lean: Octahedral.Paper.jones_pall
+      module: lean/Extension/PaperRegular.lean
       status: proved
-    - source: Section 8.1, auxiliary five-sum interval with zero allowed
-      lean: Octahedral.nonnegative_five
-      module: lean/Solution.lean
+    - source: Definition 3.2
+      label: def:local
+      lean: Octahedral.Grid.Lifts
+      module: lean/Extension/LocalEntry.lean
+      status: definition
+    - source: Lemma 3.3
+      label: lem:square
+      lean: Octahedral.PadicBridge.unit_square
+      module: lean/Extension/PadicBridge.lean
       status: proved
-    - source: Section 8.3, unconditional finite theorem through 1475643280855662681412611
-      lean: Octahedral.finite_checked
-      module: lean/Solution.lean
+    - source: Lemma 3.4
+      label: lem:regular
+      lean: Octahedral.Paper.regular_tests
+      module: lean/Extension/PaperInputs.lean
       status: proved
-    - source: Theorem 1.1, sharpness at 17 and 250
-      lean: Octahedral.obstructions
-      module: lean/Solution.lean
+    - source: Definition 3.5
+      label: def:compatible
+      lean: Octahedral.Paper.Compatible
+      module: lean/Extension/PaperInputs.lean
+      status: definition
+    - source: Corollary 3.6
+      label: cor:local
+      lean: Octahedral.Paper.local_corollary
+      module: lean/Extension/PaperRegular.lean
       status: proved
-    - source: Proposition 2.3, 85 exceptions up to 250
-      lean: Octahedral.exact_small_exceptions
-      module: lean/Solution.lean
+    - source: Example 3.7
+      label: ex:mix
+      lean: Octahedral.Paper.mixed_profiles
+      module: lean/Extension/PaperMix.lean
       status: proved
-acknowledgements: Frederick Pollock posed the original question. The proof uses results of Jones and Pall, the
-  method of Brady and an interval strategy previously discussed on Left to Solve. See docs/contributions.md.
+    - source: Lemma 4.1
+      label: lem:cover
+      lean: Octahedral.Complete.manuscript_cover
+      module: lean/Extension/Complete.lean
+      status: proved
+    - source: Proposition 5.1
+      label: prop:large
+      lean: Octahedral.Paper.large_from_cover
+      module: lean/Extension/PaperCover.lean
+      status: proved
+    - source: Example 5.2
+      label: ex:cutoff
+      lean: Octahedral.Paper.cutoff_quotient
+      module: lean/Extension/PaperFinite.lean
+      status: proved
+    - source: Lemma 7.1
+      label: lem:sound
+      lean: Octahedral.Paper.direct_witness
+      module: lean/Extension/PaperCover.lean
+      status: proved
+    - source: Lemma 9.1
+      label: lem:divisor
+      lean: Octahedral.Rotation.divisor
+      module: lean/Extension/QuaternionDivisor.lean
+      status: proved
+    - source: Lemma 9.2
+      label: lem:arm
+      lean: Octahedral.Grid.undo_three
+      module: lean/Extension/GridNormalize.lean
+      status: proved
+acknowledgements: >
+  Frederick Pollock posed the problem. The construction uses an approach
+  of Brady, a list of Jones and Pall, and an interval strategy previously
+  discussed on Left to Solve. Additional credits are in docs/contributions.md.
 repository:
   role: substantive-development

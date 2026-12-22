@@ -5,7 +5,7 @@
   pdfkeywords={octahedral numbers, Pollock, additive bases, regular ternary forms, OEIS A282349}}
 \title[Pollock's octahedral number conjecture]{A finite covering proof of Pollock's\\ octahedral number conjecture}
 \author{Chen Yanxi}
-\date{December 18, 2026\quad Preprint v1.1.0\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
+\date{22 December 2026, working revision after v1.1.0\qquad\textcopyright\ 2026 Chen Yanxi}
 \subjclass[2020]{Primary 11P05. Secondary 11D85, 11E25, 11Y50}
 \keywords{octahedral numbers, additive bases, regular ternary quadratic forms, computer-assisted proof}
 \begin{document}
@@ -13,15 +13,16 @@
 Write $P(x)=(2x^3+x)/3$. We give a computer-assisted proof that every
 nonnegative integer is a sum of seven values of $P$ at nonnegative integers.
 Exactly seven positive summands suffice from $251$ onwards, and $250$
-is exceptional. We use three symmetric pairs with unequal centres and
-one free term. For $n\ge 2^{80}$ a finite covering of two real parameters
+is exceptional. We use one free term and three symmetric pairs
+whose centres may differ. For $n\ge 2^{80}$ a finite covering of two real parameters
 and congruence classes at $2,3,5$ selects a ternary quadratic form.
 A diagonal change of variables brings a regular form into play.
 The covering check uses integer arithmetic and two traversals of the
 residue classes. Below $2^{80}$, two interval extensions reduce the
 calculation to sums of five shifted octahedral numbers below $2^{38}$.
-Lean verifies the finite range unconditionally. Its proof for all integers
-assumes the regularity theorem and the finite covering lemma.
+A Lean proof covers the full range and both sharp bounds. It
+establishes regularity of all $102$ forms in Table~I of Jones and
+Pall and checks a separate covering using three lifted roots.
 \end{abstract}
 \maketitle
 \input{sections/01-introduction}
@@ -32,5 +33,6 @@ assumes the regularity theorem and the finite covering lemma.
 \input{sections/06-parameters}
 \input{sections/07-algorithm}
 \input{sections/08-audit}
+\input{sections/09-kernel}
 \input{references}
 \end{document}

@@ -150,7 +150,7 @@ The initial cells are squares of side $1/64$, on $118$ rows and
 $512$ columns, with $12$ classes of $A$ each. Thus the initial
 count is $724992$. An unresolved cell is replaced by its four
 equal quarters with the same class. For a side $2^{-\ell}$ we
-call $\ell$ its level. Table~\ref{tab:passes} gives the parameters.
+call $\ell$ its level. Table~\ref{tab:passes} gives the permitted levels and parameters.
 The second pass starts from all unresolved level-$9$ cells, with
 \emph{all} classes modulo $512$ reducing to their recorded class
 modulo $128$ in the image of $6x^2+1$.
@@ -170,10 +170,12 @@ Second&9--17&13&25&8&5&947&1064\\
 \end{table}
 
 \input{sections/counts}
-For each level except the last of a pass, the next number to test
-is four times the difference between the tested and passed counts.
-At the transition the $2029$ remaining cells and classes give $4576$
-cells and refined classes. At level $16$ every remaining case passes.
+Table~\ref{tab:counts} gives the counts for both traversals.
+Within each pass, each case left at a level gives four tests at
+the next level, except at the end of the pass.
+
+At the transition the $2029$ remaining cell and class pairs give
+$4576$ pairs after refinement. All eight cases at level $16$ pass, so level $17$ is unused.
 This accounts for every input in \eqref{eq:inputs}. By
 Lemma~\ref{lem:sound} we have proved Lemma~\ref{lem:cover}, completing
 the proof of Theorem~\ref{thm:main}.

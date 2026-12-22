@@ -1,0 +1,439 @@
+\section{The two large inputs in Lean}\label{sec:kernel}
+
+The two statements at the end of Section~\ref{sec:audit} have
+different proofs. For regularity we give a direct argument for the
+listed triples. For the cover we use the same geometric inequalities
+as in Section~\ref{sec:params} and a different subdivision at $3$.
+This section describes those proofs and how to check them.
+
+\subsection{Regular forms and transfers}
+For a positive triple $f$ and a nonnegative target, the local
+hypothesis in the code asks for a representation modulo every
+positive integer. Integral coordinates can be replaced by their
+nonnegative residues. A solution over each $\Z_p$ gives all the
+congruences by the Chinese remainder theorem. Conversely, for each
+$p$ the sets of solutions modulo $p^i$, viewed as closed subsets
+of $\Z_p^3$, are nonempty and nested. Compactness gives a common
+solution. The real condition is automatic. This is the passage
+between \file{Transfer.Regular} and Theorem~\ref{thm:JP}.
+
+In a typical transfer, a matrix gives a representation of $kn$ by a
+source form from a representation of $n$ by the target form.
+To use it locally at modulus $m$ we can begin at a multiple of $m$
+that clears all denominators. For the reverse direction we partition
+the source vectors into residue classes. On each required class we
+choose a matrix giving an integral vector for the target and dividing
+the represented value by $k$. The checker verifies the quadratic
+identities by their coefficients and checks divisibility on the
+residue classes. Some transfers first split according to the
+residue of the represented number. A descent step uses a smaller
+target and restores the removed square by homogeneity.
+The initial three-square theorem uses the Lean development of
+Traverso Gianini \cite{Traverso}.
+
+For example, local representation by $(1,1,4)$ implies local
+representation by three squares, by doubling the last coordinate.
+Also $n\not\equiv3\bmod4$. In a global representation by three
+squares at least one coordinate must therefore be even. Move it to
+the last position and halve it to recover a representation by
+$(1,1,4)$. In this example the choice of return map is just the
+choice of an even coordinate.
+
+The transfers in \file{RegularTable} prove $20$ entries directly
+and reduce another $61$ to members of a set of $14$. The following
+arguments prove those $14$ independently of the reduction.
+\begin{itemize}
+\item For $(1,24,72)$, $(8,9,24)$ and $(1,5,25)$ the split
+transfers suffice.
+\item For $(1,4,36)$ there is an extra step. For $x^2+2y^2>0$ we
+can make at least one of the coordinates prime to $3$. If both
+are divisible by $3$, divide them by $3$, apply induction to obtain
+$(a,b)$, then use $(a+4b,2a-b)$ or $(a-4b,2a+b)$. Both multiply
+the value by $9$ and one has a first coordinate prime to $3$.
+In the branch $n\equiv5\bmod12$, write $n=a^2+2b^2+2z^2$ with
+$3\nmid z$ and the first pair so adjusted. Reduction modulo $3$
+gives $3\nmid b$, and modulo $4$ gives $b\equiv z\bmod2$.
+Choose $v=\pm z$ with $b-v=6w$. Now
+$2b^2+2z^2=4(v+3w)^2+36w^2$.
+\item For $(1,1,16)$, $(1,2,32)$ and $(1,8,64)$ we use integral
+rotations, described below.
+\item The other seven are $(1,6,16)$, $(1,40,120)$, $(1,1,24)$,
+$(5,8,40)$, $(1,3,36)$, $(1,48,144)$ and $(1,5,40)$.
+The transfers in \file{ThreeBases} and \file{FormsThree} use
+$(1,1,3)$, $(1,2,5)$ and $(1,3,10)$ as starting forms.
+\end{itemize}
+The direction of the deductions matters. For example, a transfer
+in \file{RegularTable} gives $(1,1,3)$ from $(1,6,16)$. The proof
+of $(1,6,16)$ uses the independent construction of $(1,1,3)$ in
+the subsection on small determinants. The index
+\file{docs/regularity.md} gives the proofs for each form and lists
+the hypotheses of the transfers. For a separate arithmetic check,
+\file{scripts/check_regularity.py} evaluates the quadratic identities
+on the three basis vectors and their three pairwise sums and checks
+divisibility on the full residue classes.
+
+To obtain the statement for all $102$ entries, the code also
+proves the case $(1,12,36)$ and treats the six triples with a
+factor $7$ using $(1,1,21)$. The membership and distinctness checks
+refer to the transcribed list. Identifying that list with the
+printed table is a bibliographical check.
+
+\subsection{Integral rotations}
+Here is the auxiliary descent used by the rotation argument. Use
+the quaternion order of elements $(a+b\omega)+(c+d\omega)j$ with
+$a,b,c,d\in\Z$, $\omega^2=\tau\omega-1$, $j^2=-1$ and
+$j\omega=(\tau-\omega)j$. The multiplicative norm is
+\[
+ N_\tau(a,b,c,d)=a^2+\tau ab+b^2+c^2+\tau cd+d^2,
+ \qquad \tau\in\{0,1\}.
+\]
+\begin{lem}\label{lem:divisor}
+Suppose $p$ is prime, $0<N_\tau(X)<p^2$ and $p\mid N_\tau(X)$.
+There is a quaternion $Q$ in the same order with $N_\tau(Q)=p$ and $X\overline Q\equiv0\bmod p$.
+\end{lem}
+\begin{proof}
+Start with $Q=X$ and write $N_\tau(Q)=mp$ with $0<m<p$.
+If $m>1$, choose $L$ with
+$0<N_\tau(\overline Q-mL)<m^2$. For $\tau=0$ reduce the four
+coordinates to absolute values at most $m/2$. Equality in the
+upper bound forces all four to be half multiples of $m$ with odd
+numerators, which would give $m^2\mid mp$. For $\tau=1$ use
+$4(a^2+ab+b^2)=(2a+b)^2+3b^2$. One can reduce $b$ to absolute
+value at most $m/2$ and then $2a+b$ to absolute value at most $m$.
+Each binary part is at most $7m^2/16$. A zero remainder would
+again give $m^2\mid mp$. Put $V=p-LQ$.
+Then $X\overline V\equiv0\bmod p$ and
+\[
+        mN_\tau(V)=pN_\tau(\overline Q-mL).
+\]
+Thus $N_\tau(V)$ is a positive multiple of $p$ smaller than $mp$.
+Replacing $Q$ by $V$ gives the required descent.
+\end{proof}
+
+For $n=\lambda x^2+y^2+z^2$, use the norm
+$a^2+b^2+\lambda(c^2+d^2)$ and the vector $(s,\lambda x,y,z)$
+of norm $s^2+\lambda n$. The divisor argument for $\lambda=1$
+uses $N_0$. For $\lambda=2$ replace $(c,d)$ by $(c-d,c+d)$,
+and for $\lambda=3$ use $N_1$ on $(a-c,2c,b+d,-2d)$.
+The conversions back include the necessary parity checks.
+For nonsquare $n\equiv1\bmod8$ and $\lambda=1,2$ one can
+take $p\equiv7\bmod8$, and for nonsquare $n\equiv1\bmod24$
+and $\lambda=3$ one can take $p\equiv23\bmod24$.
+The proof in \file{AuxiliaryPrime} uses quadratic reciprocity and
+primes in progressions to arrange $p\mid s^2+\lambda n$ and
+$0<s^2+\lambda n<p^2$.
+Conjugating by the divisor and dividing by $p$ gives integral
+coordinates representing $n$. The required change of residues
+is checked in \file{RotationParity}. For instance, with
+$\lambda=1$, $x$ odd and $y,z$ even, the last two coordinates
+change by $2$ modulo $4$. The case $\lambda=3$ enters the
+transfer to $(1,3,36)$.
+
+\subsection{Four small determinants}
+The starting forms $(1,1,3)$, $(1,2,5)$, $(1,3,10)$ and
+$(1,1,21)$ have determinants $\Delta=3,10,30,21$, respectively.
+We outline the construction, which is of Mordell type.
+See \cite{BDTT,RT} for related arguments. Put $M_0=8\Delta$.
+Start with a positive locally represented integer. For each odd
+prime $p\mid\Delta$, reduction of the corresponding form modulo
+$p^2$ shows that if $p^2$ divides its value then $p$ divides
+all three coordinates. One can therefore divide out $p^2$ and
+retain local solubility, by starting at modulus $p^2m$ for a
+desired modulus $m$. The same small calculation gives the
+following necessary conditions after removing these squares:
+\[
+\begin{array}{c|c|c}
+\Delta & p & n\bmod p^2\ \text{if }p\mid n\\ \hline
+3,30,21 & 3 & 3\\
+10 & 5 & 5,20\\
+30 & 5 & 10,15\\
+21 & 7 & 21,35,42
+\end{array}
+\]
+These conditions are preserved by division by $4$ whenever
+possible. Remove factors of $4$ until $4\nmid n$. At determinant
+$21$ do this before the odd primes. A value divisible by $4$
+then forces all coordinates even and no value is $3\bmod8$.
+For determinant $30$ no value is $2\bmod16$ and divisibility by
+$8$ forces all coordinates even. Thus we may keep dividing by
+$4$ with local solubility as long as the quotient is even.
+An odd quotient already avoids $2\bmod16$. At determinants $3$
+and $10$ no further test at $2$ is needed. These dyadic checks use
+only the residues of the coordinates modulo $16$.
+Write $n=d t$ where $d$ is a square-free divisor of $M_0$
+and $t$ is prime to $M_0$.
+
+For each allowed $d$ and $t\bmod M_0$ a finite search supplies
+positive integers $s,r,\ell,k,u$ with
+\[
+ d=sr,\qquad \Delta=s\ell,\qquad
+ r\in\{1,2\},\quad k\in\{1,2\},\quad \gcd(u,M_0)=1.
+\]
+We use $k=2$ only for $\Delta=21$ with $r=1$. If $r=2$,
+then $ks$ is odd. Check that $4ks$ and $4\ell r$ divide $M_0$.
+By the Chinese remainder theorem and Dirichlet's theorem take a
+prime $p>\ell rt$ with
+$p\equiv u\bmod M_0$ and $p\equiv-ks\bmod t$. Quadratic reciprocity
+gives, with Jacobi symbols and $i=t\bmod M_0$,
+\[
+ \left(\frac{-\ell rt}{p}\right)
+ =\left(\frac{-\ell r}{u}\right)
+  (-1)^{(i-1)(u-1)/4}\left(\frac{-ks}{i}\right)=1.
+\]
+The last equality is one of the finite tests. It follows that
+$\ell+rt b^2\equiv0\bmod p$ is soluble. If $k=2$ adjust $b$ by
+$p$ if needed to make this expression even. Thus there are integers
+$a,b,c$ with
+\begin{equation}\label{eq:gram}
+ a r t=k(p+ks),\qquad c k p=\ell+rt b^2,\qquad
+ G_0=\begin{pmatrix} n&ks&0\\ks&a&b\\0&b&c\end{pmatrix}.
+\end{equation}
+Here $t\mid p+ks$, and for $r=2$ the numerator $k(p+ks)$ is
+even while $t$ is odd. These facts give the integrality of $a$.
+The first two leading minors are $n$ and $ksp$, and
+$\det G_0=s\ell=\Delta$. This positive definite matrix represents
+$n$ on the first coordinate vector.
+
+For a Gram matrix with associated bilinear form $B_0$ and
+quadratic form $Q$, consider
+$Q(x)Q(y)-B_0(x,y)^2$ on pairs of integral vectors. For each
+odd prime dividing $\Delta$, require that such a value exist
+in the following residue set, with a separate pair permitted at
+each prime.
+\[
+  3:\ \{1\},\qquad 5:\ \{2,3\},\qquad 7:\ \{1,2,4\}.
+\]
+For $\Delta=10$ also require an odd value of $Q$. The search
+checks the odd-prime conditions on the first or last pair of
+coordinate vectors. For the latter one uses
+$rt(ac-b^2)=\ell+k^2sc$ when the prime divides $s$.
+For the parity condition use $n$ or $a$.
+These are conditions on the same finite residue data as before.
+
+To see why these tests suffice, minimize the trace under integral
+changes of basis. Order the diagonal entries $A\le B'\le C'$,
+and write $f,g,h$ for the entries in positions $(2,3),(1,3),(1,2)$,
+respectively. Changes of sign and elementary changes of basis give
+\[
+ 0\le 2f\le B',\quad 0\le 2g\le A,\quad
+ |2h|\le A,\qquad 2(f+g-h)\le A+B'.
+\]
+To bound $4\Delta$ from below, the negative terms have magnitudes
+$4Af^2\le2AB'f$, $4B'g^2\le2AB'g$ and
+$4C'h^2\le AB'C'$. If $h\ge0$, discard the term $8fgh$ and
+use $2(f+g)\le2C'$. If $h<0$, use $8fgh\ge2AB'h$ and
+$2(f+g-h)\le2C'$. Either way $AB'C'\le4\Delta$.
+Consequently $1\le A\le4$, $B'\le10$, $C'\le120$.
+The residue conditions survive a change of basis. Exhausting the
+bounded entries with the required determinant and residue tests
+leaves precisely the stated diagonal matrix in each case. Thus we
+can transport the representation of $n$ and restore all removed
+square factors. The finite tests of the prime classes are in
+\file{SmallCandidates} and \file{SevenRows}, and those of the
+reduced matrices are in \file{GramClassify} and \file{SevenGram}.
+
+Table~\ref{tab:gram} gives a short way to check the finite parts
+of this argument. The pairs count the permitted $d$ and
+$i=t\bmod M_0$. The matrix count is taken after imposing the
+determinant and all displayed reduction bounds, before the
+residue tests. The last column gives the single surviving diagonal.
+The script \file{scripts/check_gram.py} searches the unit classes
+$u$ and computes the minors on pairs of vectors directly,
+without using the search lists in Lean. The separate module
+\file{scripts/PaperCounts.lean} checks both count columns. It proves
+that membership in each enumeration is equivalent to the stated
+conditions, and that the lists have no duplicates. To compare the
+counts and replay these proofs, run
+\file{python -B scripts/check_gram.py --lean}.
+
+\begin{table}[ht]
+\centering
+\caption{Finite checks for the four starting forms.}\label{tab:gram}
+\begin{tabular}{rrrrc}
+\toprule
+$\Delta$ & $M_0$ & Pairs & Matrices & Diagonal\\
+\midrule
+3&24&24&2&$(1,1,3)$\\
+10&80&96&9&$(1,2,5)$\\
+30&240&252&13&$(1,3,10)$\\
+21&168&189&12&$(1,1,21)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A different calculation at three}
+For the kernel proof of Lemma~\ref{lem:cover} we use the roots
+of $\Phi$ themselves as coordinates. All congruences in the next
+paragraph are modulo $3^{19}$. Keep $S=Rs$, put $P_0=S^{-2}$
+and $H=x/S$, and choose roots $\rho_i\equiv i\bmod3$ for
+$i=0,1,2$ of the equation
+\begin{equation}\label{eq:roots}
+       (P_0+6H^2)\rho+2\rho^3=6H\rho^2+24P_0e .
+\end{equation}
+These exist since $P_0\equiv1\bmod3$ and the derivative is a unit.
+The differences of distinct roots are units. Subtracting the root
+equations and cancelling these differences gives
+\begin{equation}\label{eq:vieta}
+ \rho_0+\rho_1+\rho_2=3H,\qquad
+ 2(\rho_0\rho_1+\rho_1\rho_2+\rho_2\rho_0)=P_0+6H^2.
+\end{equation}
+
+We explain how to follow just one root after a few common digits
+have been determined. Fix $v,q,j$ as in Section~\ref{sec:params}.
+Set $g=3^\mu$, $0\le\mu\le5$, and $K=qg$. Take one of the three
+roots $\rho$ and suppose
+\[
+ \begin{aligned}
+ j&\equiv v\rho+qt\pmod{3K},&\qquad t&\equiv2U\pmod3,\\
+ p_0&\equiv P_0\pmod g,& Y&\equiv H-\rho\pmod g.
+ \end{aligned}
+\]
+Here $t$ is an auxiliary residue, independent of the scale in
+\eqref{eq:M}. Since $b\le13$, $3K\mid3^{19}$.
+
+\begin{lem}\label{lem:arm}
+If $m$ satisfies
+\begin{equation}\label{eq:arm}
+\begin{aligned}
+ v^2(tp_0+6tY^2)+2q^2t^3
+  &\equiv v^2(2Up_0+12m)+6vqt^2Y+4q^2D\\
+  &\hspace{25mm}\pmod {3g},
+\end{aligned}
+\end{equation}
+then the right side of \eqref{eq:direct} is congruent to
+$12qm S^2$ modulo $3K$.
+\end{lem}
+\begin{proof}
+Multiply the right side of \eqref{eq:direct} by $v^2P_0$ and
+substitute $j\equiv v\rho+qt$. By \eqref{eq:roots} the terms
+independent of $q$ sum to zero modulo $3K$. In the difference
+from $12qmv^2$ the remaining terms are $q$ times the difference
+of the two sides of \eqref{eq:arm}, initially with $P_0,H-\rho$
+in place of $p_0,Y$. In the difference the coefficient of $P_0$
+inside the parentheses is $v^2(t-2U)$, divisible by $3$.
+Every term containing $H-\rho$ also has a factor $3$.
+Thus both replacements are valid. Cancel the unit $v^2P_0$.
+\end{proof}
+For $g=1$ the congruence in \eqref{eq:arm} is automatic by
+$t\equiv2U$, $t^3\equiv t$ and $D\equiv U$ modulo $3$.
+The lemma gives both the required divisibility at $3$ and the
+residue $M_*/S^2\bmod g$ once the dyadic test holds.
+
+To apply the lemma, suppose the three least nonnegative root
+residues $a_0,a_1,a_2$ modulo $M=3^h$ are known, $1\le h\le5$.
+Write their next digits as $i_0,i_1,i_2$. Equations
+\eqref{eq:vieta} give, modulo $M$,
+\[
+ H\equiv \frac{a_0+a_1+a_2}{3}
+          +\frac M3\bigl((i_0+i_1+i_2)\bmod3\bigr),\qquad
+ P_0\equiv2\sum_{u<v}a_u a_v-6H^2.
+\]
+The first division is exact. The last expression is independent of
+the sum of the new digits since changes in $H$ are multiples of
+$M/3$. We group the $27$ choices by this sum modulo $3$.
+For each sum the first two digits are arbitrary and determine the
+third, giving nine cases. For each case the checker can either
+refine all three roots again, or follow one root alone while
+keeping $p_0$ and $Y$ fixed modulo $M$. For a single root it can
+use any test with $g\mid M$, since further lifts do not affect
+the two stored residues modulo $g$. The search can start with a
+single root even at $M=1$. It can also use a different root for
+different inputs.
+
+\subsection{Verification of the whole grid}
+The other local calculations are short. At $2$ a candidate specifies
+the low bits needed from $A=6x^2+1$ and a proposed residue. The
+checker verifies the congruence after multiplication by $12q$,
+using the bounds of \eqref{eq:two}. At $5$ it uses \eqref{eq:direct}
+itself. Simultaneous negation of $x,S$ preserves that expression,
+so one may take $S\bmod5$ in $\{1,2\}$ after the sign change.
+Together with $e$ and the adjusted $x$ these are $50$ states.
+At this prime the checker uses $M_*$ directly. At $3$ it undoes
+the square factor $S^2$ using invariance of the local tests.
+The Chinese remainder theorem joins the three results. Each
+accepted candidate uses a single compatible pair. Lean checks the
+substitutions and the allowed classes of each of the $1493$ entries
+in the local table.
+
+The data for a square specify a class of $A$ modulo $128$ or
+$512$ and a subset of the $50$ states. The proof checker uses
+one bit per state, taking unions for alternatives and intersections
+when all children must succeed. A missing branch contributes no
+bits. Running out of recursion depth also contributes no bits.
+One calculation handles several squares at a time by putting
+their data in blocks of $96$ bits of a natural number. The
+inequalities in \file{GridLanes} and the identities in
+\file{GridRoll} ensure that arithmetic for the corner tests stays
+within each block, including the intermediate subtractions.
+The result for a square is used only for grid points in it.
+
+Divide the rectangle of integer coordinates in \eqref{eq:inputs}
+into $59\cdot256=15104$ half-open squares of side $2^{20}$.
+Numbering them from zero, the one containing $(y,z)$ has index
+\begin{equation}\label{eq:tile}
+ \left(\floor{y/2^{20}}-58\right)256+
+           \left(\floor{z/2^{20}}\bmod256\right).
+\end{equation}
+Within each square a recursive check takes the union of the
+verified states at that address and those inherited from its
+ancestors. It requires all $50$ states for every one of the
+$44$ possible classes modulo $512$, expanding the coarser classes
+when needed. If any bit is missing, the check must succeed on
+all four children. Failure to cover a unit square is fatal.
+This proves coverage for each individual input, independently
+of how the squares and candidate lists were found.
+
+\subsection{Proof files}
+The files in \file{lean/Extension/grid} generate ordinary Lean
+proofs. Each of $1888$ modules proves coverage of eight consecutive
+squares. The kernel evaluates the checks by reduction. The
+modules are joined in $118$ batches and then in
+\file{GridCertificate}. The endpoints are part of the type of
+each range theorem. The formal soundness proof yields
+Lemma~\ref{lem:cover} with the attained minimum and the stated
+bound on all three coefficients. Forgetting the bound and
+reordering the coefficients gives \file{H3}.
+
+Run the following from the repository root in the pinned Lean
+environment described in \file{docs/lean-bridge.md}.
+\begin{quote}\small
+\verb|python -B lean/Extension/check.py --full --jobs 4|
+\end{quote}
+The shorter command without \file{--full} checks the general
+proofs, including regularity and the soundness of the grid checker.
+It omits the large grid data and the final instantiation.
+The full command regenerates proof sources, checks their digests,
+compiles them, replays the proofs and checks the types and axiom
+dependencies of the final statements. The local verification
+replayed the general arguments from a fresh environment and
+each generated and final module from its checked imports.
+The $16$ final theorem types agree with their separate specifications.
+
+As an additional check, each of the $118$ batches and all its
+imports were replayed from an empty environment. To include
+this step, append the following options to the full command,
+choosing two new filenames for the reports.
+\begin{quote}\small
+\verb|--grid-report local-grid.tsv --fresh-batches local-fresh.tsv|
+\end{quote}
+The C searches and the numerical logs of
+Section~\ref{sec:audit} supply no axioms.
+The index \file{docs/theorem-map.md} pairs the numbered statements
+with their declarations and distinguishes mathematical claims
+from statistics of runs.
+
+\subsection*{Acknowledgments and disclosure}
+The Left to Solve discussions helped identify the target and the
+finite range. The interval extension by successive gaps already
+appears in a note by \texttt{thehalvo} \cite{Gap}. The submission
+by \texttt{ddanila} \cite{Earlier} studies equal centres via three
+squares and derives a conditional density estimate. Our earlier
+notes \cite{Prior} reported a computer-assisted argument for
+$n\ge10^{300}$. The accompanying Lean reduction retained three
+premises. The present covering brings the two ranges into overlap.
+The earlier version
+(v1.1.0) records assistance from OpenAI Codex
+(\texttt{gpt-6.3-astra}). OpenAI Codex also assisted with the
+mathematical arguments, formalization, verification programs and
+preparation of this revision. This preprint is presented for
+independent review.

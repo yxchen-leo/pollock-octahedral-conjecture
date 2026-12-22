@@ -1,5 +1,7 @@
 # Guide to the calculations
 
+This directory contains numerical checks. The [formal proof](../lean/Extension/README.md) reuses the independent list of proposed substitutions and part of the search code when generating Lean terms. The [kernel checker](../lean/Extension/GridEngine.lean) verifies the proposals from the definitions. Use the [Lean guide](../docs/lean-bridge.md) to build the proof.
+
 Run [scripts/verify_all.py](../scripts/verify_all.py) from the repository root to recompute and compare the records. The Python code uses only the standard library. The C code uses C11 and the GCC/Clang extension `__int128`. The wrapper uses signed overflow traps. See the [reproduction guide](../docs/reproduction.md) for commands and the [paper](../output/pdf/PollockOctahedral.pdf) for proofs.
 
 The [additional covering implementation](independent/) added after v1.1.0 takes the 95 triples from the Lean statement. It does not import the two original traversals or their table builder. See its [argument and commands](../docs/independent-cover.md).

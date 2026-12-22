@@ -1,0 +1,19 @@
+PASS fresh core objects and grid import identity
+COMPILE PolynomialStatement
+replaying PolynomialStatement with --fresh
+COMPILE PolynomialCheck
+EXTENSION AXIOM CHECKS 5
+'PollockPolynomial.represents_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PollockPolynomial.count_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PollockPolynomial.exactly_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PollockPolynomial.atMost_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PollockPolynomial.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PolynomialCheck
+WALK PolynomialCheck
+MODULE PolynomialStatement 5 0
+MODULE PolynomialCheck 9 9
+USED propext
+USED Classical.choice
+USED Quot.sound
+CLOSURE 14 240552
+PASS division-free statement, sharp bounds and exception list
