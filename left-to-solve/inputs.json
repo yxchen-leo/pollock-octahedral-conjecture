@@ -1,0 +1,24 @@
+{
+  "upstream": "5fad2f1591880d13e2e12b8f40873fb7fee12ded",
+  "upstream_files": {
+    "statements/oeis-a282349.lean": "de1d135bb92b00afead6499ef8be7c4a842abbf73a75444197488ca63feea400",
+    "reductions/oeis-a282349.R1.lean": "99d36600d356e1fbbc62a30b2373b143be7e6b557ad19e44d18ac579e0629665",
+    "reductions/oeis-a282349.R1.H2.R1.lean": "a9d2cfb20ca6aa08b1e03d6c762d65ad59f24e40bc411c929a9896ca31c7fec9",
+    "reductions/oeis-a282349.R1.H2.R1.H2.R2.lean": "4b94d15cc60177566dc8d3999761bfbf49d479e8cae4f51b4e2615ce4ebc5fc2",
+    "statements/oeis-a131280.lean": "9b02b49d331ee6030957564ffdd6616084de101f8e40f149b313189cf5351286",
+    "proofs/oeis-a282349.R1.H1.lean": "1b0c18681df8c387cb83de4e6a2fd5eb517b175fa1d1250ab6d65014abe597bb",
+    "proofs/oeis-a282349.R1.H2.R1.H1.lean": "e4d21397713b73517f4fd8cf80fec714810c8993c675a75246da6ebd8c3aea93",
+    "tools/oma_guard.lean": "026b6e1bdd86b2653ee7ab580fd74037478e3eadae20ccc4942900ce3b9e2d8f"
+  },
+  "local_files": {
+    "proofs/oeis-a282349.R1.H2.R1.H2.R2.H1.lean": "ac881d62affd5c54801a1fb9bfc8ae4e84710992ea60cf04393ced3e3bf25555",
+    "proofs/oeis-a282349.R1.H2.R1.H2.R2.H2.lean": "c184c85cbf5e738b2f8ea47648e220cb3d054579f6c3c74e18fe4e63bb6e4849",
+    "reductions/oeis-a282349.R1.H2.R1.H2.R2.H3.R1.lean": "0b866b8bf4ce8bb7086e93e14e15fb3e29a464b4d3cd72355ecc022e62a5a839",
+    "proofs/oeis-a282349.R1.H2.R1.H2.R2.H3.R1.H1.lean": "39582d4ee6619ca036bf0ad3235d44ec3711f24e0c5723244be7f9d58c652857",
+    "proofs/oeis-a282349.R1.H2.R1.H2.R2.H3.R1.H2.lean": "e6875ff7ecc1ebbf86f72fe7f178ef818753900596b75f322e13538d3f5c6e51",
+    "proofs/oeis-a282349.R1.H2.R1.H2.R2.H3.R1.H3.lean": "2cb69b62fa02cab27ad44e00c65254bdac6a47303d5cce4e6577b3e912503161",
+    "Assembly.lean": "d3cf829b4e0022cc6e32d4acf8e72790b042638ddf82dd6cda4f8ccdd3501d65",
+    "GridToResidual.lean": "6a0d25e0d169c72957c710a61c05ae0040bf942ade661bbd451431d25058666e"
+  },
+  "assembly_sha256": "c170c5b7fd71ebc39db5f2d022551a97aefe4b7031a6cec48bd459d4b6ca62e7"
+}
