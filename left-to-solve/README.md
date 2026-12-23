@@ -33,8 +33,13 @@ Start with the [direct proof](GridToResidual.lean) to check the original stateme
 | [Uniform substitutions](refinement/README.md) | Normalize the odd parameters, use the 44 square classes modulo 256 and keep a single quadratic substitution at all three primes. |
 | [Three cubic roots](refinement/roots/README.md) | Choose one of three six-digit ternary prefixes before specifying the remaining thirteen digits. |
 | [Counting disjoint classes](refinement/roots/packing/README.md) | Combine the sixth digits by their sum modulo three. Count lifts by the sizes of disjoint residue classes. |
+| [Disjoint squares](refinement/roots/packing/squares/README.md) | Choose at most 230,957 squares before fixing any arithmetic states. Interpolate the opposite corners and prove coverage by a disjoint area count. |
 
 Every full route uses the same 15,104 tiles. Running one complete replay suffices to check both catalogue statements along that route. The shorter step checks leave the grid to the full replay. The source files here can be reviewed independently of the order in which the platform permits submissions.
+
+## A separate integer regularity step
+
+[PR #342411](https://github.com/lefttosolve2/open-math-agents/pull/342411) supplies [the merged proof of A131280.R3.H2](https://github.com/lefttosolve2/open-math-agents/blob/b288938a32c16fa8eeeef433920692cfd468cfe4/proofs/oeis-a131280.R3.H2.lean). This formalization of known regularity treats all positive integer moduli for 90 triples. It shares the natural-number argument for 95 triples in [the A282349 step](proofs/oeis-a282349.R1.H2.R1.H2.R2.H2.lean). The two catalogue conclusions above are derived by the A282349 chain. The separate R3 step is independent of the grid replay and supplies only one hypothesis of [that reduction](https://github.com/lefttosolve2/open-math-agents/pull/303241).
 
 ## Reproduction
 
