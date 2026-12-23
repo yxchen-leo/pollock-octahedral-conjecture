@@ -34,6 +34,7 @@ Start with the [direct proof](GridToResidual.lean) to check the original stateme
 | [Three cubic roots](refinement/roots/README.md) | Choose one of three six-digit ternary prefixes before specifying the remaining thirteen digits. |
 | [Counting disjoint classes](refinement/roots/packing/README.md) | Combine the sixth digits by their sum modulo three. Count lifts by the sizes of disjoint residue classes. |
 | [Disjoint squares](refinement/roots/packing/squares/README.md) | Choose at most 230,957 squares before fixing any arithmetic states. Interpolate the opposite corners and prove coverage by a disjoint area count. |
+| [Bounded local coordinates](refinement/roots/packing/squares/coordinates/README.md) | At 2, 3 and 5 choose a solution whose three coordinates are one common prime power times numbers at most 8, 4 and 10 respectively. Check both directions and the sharp examples. |
 
 Every full route uses the same 15,104 tiles. Running one complete replay suffices to check both catalogue statements along that route. The shorter step checks leave the grid to the full replay. The source files here can be reviewed independently of the order in which the platform permits submissions.
 

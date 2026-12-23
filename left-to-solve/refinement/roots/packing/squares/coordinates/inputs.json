@@ -1,0 +1,12 @@
+{
+  "files": {
+    "reductions/oeis-a282349.R1.H2.R1.H2.R2.H3.R1.H4.R1.H4.R1.H3.R1.H3.R1.H3.R1.lean": "f306c90cb7c2d7d91096b0dfa65c19fb19610e46f7ddcf68836297acb4138688",
+    "proofs/oeis-a282349.R1.H2.R1.H2.R2.H3.R1.H4.R1.H4.R1.H3.R1.H3.R1.H3.R1.H1.lean": "434e837274e778af55bfdb488eebdf8a45dff0d083c8bd02d439f31e850e9aeb"
+  },
+  "parent": {
+    "inputs.json": "452b4d9215bb4535fca59b17b3455ab7911ada8df113b8bec3f49aeaac601073",
+    "replay_squares.py": "5d30effbb34fc696d85402011265d4dde962f7707b66f1cceb45cffd2e8a1ef0"
+  },
+  "steps": "1fdaccc2e47712239f13d2762aa38dd16066227efe4a3607d428658e3affb66e",
+  "full": "3fe85654a366b21458720e8a08c2917b392b2105bec424acc1b4d432447b10f4"
+}
